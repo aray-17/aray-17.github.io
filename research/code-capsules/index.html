@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code-Capsules · Aninda Ray</title>
+  <meta name="description" content="A research paper on lowering coding-agent cost without degrading quality: a calibrated cost-quality menu and a cost governor that escalates or hands back, calibrated on SWE-bench Lite.">
+  <meta name="robots" content="index, follow, noarchive">
+  <link rel="canonical" href="https://anindaray.com/research/code-capsules/">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --bg: #fdfcfa;
+      --surface: #ffffff;
+      --text: #1c1c1a;
+      --text-muted: #6b6a64;
+      --text-faint: #5d5b54;
+      --rule: rgba(28, 28, 26, 0.10);
+      --accent: #1f4ec5;
+      --focus: #d35400;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --serif: "Iowan Old Style", "Charter", Georgia, Cambria, serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14140f;
+        --surface: #1c1c17;
+        --text: #ebe9e2;
+        --text-muted: #908d83;
+        --text-faint: #c0bdb1;
+        --rule: rgba(235, 233, 226, 0.12);
+        --accent: #7da9ff;
+        --focus: #ffb44f;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 14px/1.5 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 1px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; top: -40px; left: 1rem; background: var(--surface); color: var(--text); padding: 0.5rem 1rem; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; z-index: 10; }
+    .skip-link:focus { top: 0.75rem; }
+    .page-frame { max-width: 56ch; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    .back-link { font-size: 13px; color: var(--text-muted); margin: 0 0 2rem; }
+    .back-link a { color: var(--text-muted); text-decoration: none; }
+    .back-link a:hover { color: var(--accent); }
+
+    /* === Increased contrast (user-requested) === */
+    @media (prefers-contrast: more) {
+      :root {
+        --text-faint: #4a4942;
+        --text-muted: #2d2c28;
+        --rule: rgba(28, 28, 26, 0.32);
+      }
+    }
+    @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+      :root {
+        --text-faint: #d4d0c5;
+        --text-muted: #ebe7dc;
+        --rule: rgba(235, 233, 226, 0.32);
+      }
+    }
+    /* === Forced colors (Windows High Contrast Mode) === */
+    @media (forced-colors: active) {
+      body { background: Canvas; color: CanvasText; }
+      .entry-meta, .doc-meta, .doc-meta dt, .doc-meta dd { color: CanvasText; forced-color-adjust: none; }
+      a, .preview-link, .open-link { color: LinkText; }
+      .doc-tldr { background: Canvas; color: CanvasText; border-left-color: Highlight; }
+      .doc-stats li { border-color: CanvasText; }
+      .stat-num { color: Highlight; }
+      .open-canonical { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+      #doc-modal { border-left: 1px solid CanvasText; background: Canvas; }
+      .modal-progress { background: Highlight; }
+      .doc-figure svg .cc-box { fill: Canvas; stroke: CanvasText; }
+      .doc-figure svg .cc-box--accent { stroke: Highlight; }
+      .doc-figure svg .cc-title, .doc-figure svg .cc-sub, .doc-figure svg .cc-lbl, .doc-figure svg .cc-out { fill: CanvasText; }
+      .doc-figure svg .cc-line { stroke: CanvasText; }
+      .doc-figure svg .cc-fb { stroke: Highlight; }
+      .doc-figure svg .cc-fb-lbl { fill: Highlight; }
+      .doc-figure svg #cc-arrow path { fill: CanvasText; }
+      .doc-figure svg #cc-arrow-accent path { fill: Highlight; }
+    }
+
+    .doc-value { margin: 1.25rem 0 1.5rem; }
+    .doc-value-label {
+      font: 400 11px/1.4 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin: 0 0 0.5rem;
+    }
+    .doc-value ul {
+      list-style: none;
+      padding: 0 0 0 1rem;
+      margin: 0;
+      border-left: 2px solid var(--rule);
+    }
+    .doc-value li {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin: 0 0 0.5rem;
+    }
+    .doc-value li:last-child { margin-bottom: 0; }
+    .doc-value li strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* === Larger viewports === */
+    @media (min-width: 1280px) {
+      .page-frame { max-width: 64ch; }
+    }
+    @media (min-width: 1600px) {
+      .page-frame { max-width: 68ch; }
+    }
+    .open-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: none;
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--text-muted);
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 120ms ease, color 120ms ease;
+    }
+    .open-secondary:hover { color: var(--accent); border-color: var(--accent); }
+    .open-secondary:hover .arrow { transform: translate(2px, -2px); }
+    .open-secondary .arrow { display: inline-block; transition: transform 160ms ease; }
+    @media (prefers-reduced-motion: reduce) { .open-secondary, .open-secondary .arrow { transition: none; } }
+    @media print {
+      body { background: #fff; color: #000; }
+      .back-link, .doc-actions, .modal-progress, .modal-close { display: none; }
+      .doc-tldr { background: none; border-left: 2px solid #888; color: #000; padding-left: 0.5rem; }
+      .doc-figure svg { max-width: 100%; }
+      .doc-stats li { border-color: #ccc; }
+      .stat-num { color: #000; }
+      .doc-value-label, .doc-meta dt, .doc-meta dd { color: #333; }
+      .doc-value ul { border-left-color: #888; }
+      a { color: #000; text-decoration: underline; }
+      a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
+    }
+  </style>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Economics of Coding Agents: Calibrating the Cost-Quality Frontier">
+  <meta property="og:description" content="A configuration framework for coding agents that lowers cost without degrading quality, calibrated on SWE-bench Lite. Code: github.com/aray-17/code-capsules. Submitted to arXiv, June 24, 2026.">
+  <meta property="og:url" content="https://anindaray.com/research/code-capsules/">
+  <meta property="og:image" content="https://anindaray.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://anindaray.com/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The Economics of Coding Agents: Calibrating the Cost-Quality Frontier",
+  "name": "The Economics of Coding Agents: Calibrating the Cost-Quality Frontier",
+  "author": { "@type": "Person", "name": "Aninda Ray", "sameAs": "https://orcid.org/0009-0007-3029-8265" },
+  "url": "https://anindaray.com/research/code-capsules/",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "codeRepository": "https://github.com/aray-17/code-capsules"
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-frame">
+    <p class="back-link"><a href="/"><span aria-hidden="true">←</span> Aninda Ray</a></p>
+    <main id="main">
+      <article class="doc">
+        <header class="doc-header">
+          <h1>The Economics of Coding Agents: Calibrating the Cost-Quality Frontier</h1>
+          <dl class="doc-meta">
+            <div><dt>Author</dt><dd>Aninda Ray</dd></div>
+            <div><dt>Status</dt><dd>Submitted to arXiv, June 24, 2026</dd></div>
+            <div><dt>Category</dt><dd>cs.AI</dd></div>
+            <div><dt>Code</dt><dd>code-capsules v1.0-arxiv (Jun 2026)</dd></div>
+          </dl>
+        </header>
+
+        <div class="doc-body">
+          <p class="doc-tldr">A configuration framework for coding agents that lowers cost without giving up quality: a calibrated per-workload menu of operating points, plus a governor that reads deployable signals to ship a patch, escalate it to a stronger model tier, or hand it back.</p>
+
+          <p>A coding-agent deployment overpays in two ways. It grinds on tasks that no configuration at its model tier will resolve, and it buys quality with extra turns that do not pay. Code-Capsules treats configuration as a selection problem over a catalog of mechanisms, and ships calibrated defaults for each.</p>
+
+          <p>Two things ship, both calibrated and rechecked on a held-out split: a per-workload menu of single configurations on the cost-quality Pareto frontier, and a regression-suite governor that recovers a majority of wrongly-abandoned resolves. Against a matched run of the Agentless baseline across all 300 SWE-bench Lite instances, the balanced configuration resolves 172 against 152 at 13.8 percent lower cost per resolve. The quality edge is significant on the paired data (McNemar p = 0.0055) and holds on the held-out split.</p>
+
+          <figure class="doc-figure">
+            <svg viewBox="0 0 860 200" role="img" aria-labelledby="cc-fig-title" aria-describedby="cc-fig-desc" style="width:100%;height:auto;max-width:720px;display:block;margin:0 auto;">
+              <title id="cc-fig-title">Code-Capsules deployable anatomy</title>
+              <desc id="cc-fig-desc">A calibrated menu selects a solver configuration; a reproduction verifier keeps the patch it confirms as the quality lever; and a governor reads the verifier and regression-suite signals to ship, hand back, or escalate, which loops back to resume the solver at a stronger model tier, as the cost lever.</desc>
+              <style>
+                .cc-box { fill: var(--surface, #ffffff); stroke: var(--text-muted, #6b6a64); stroke-width: 1.2; }
+                .cc-box--accent { stroke: var(--accent, #1f4ec5); }
+                .cc-title { fill: var(--text, #1c1c1a); font-family: var(--sans, sans-serif); font-size: 13px; font-weight: 600; }
+                .cc-sub { fill: var(--text-muted, #6b6a64); font-family: var(--sans, sans-serif); font-size: 10px; }
+                .cc-lbl { fill: var(--text-muted, #6b6a64); font-family: var(--mono, monospace); font-size: 10.5px; letter-spacing: 0.02em; }
+                .cc-out { fill: var(--text, #1c1c1a); font-family: var(--sans, sans-serif); font-size: 11.5px; font-weight: 500; }
+                .cc-line { stroke: var(--text-muted, #6b6a64); stroke-width: 1.2; fill: none; }
+                .cc-fb { stroke: var(--accent, #1f4ec5); stroke-width: 1.3; fill: none; stroke-dasharray: 4 3; }
+                .cc-fb-lbl { fill: var(--accent, #1f4ec5); font-family: var(--mono, monospace); font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; }
+              </style>
+              <defs>
+                <marker id="cc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted, #6b6a64)"></path>
+                </marker>
+                <marker id="cc-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #1f4ec5)"></path>
+                </marker>
+              </defs>
+
+              <!-- Boxes -->
+              <rect class="cc-box cc-box--accent" x="8" y="64" width="128" height="62" rx="6"></rect>
+              <text class="cc-title" x="72" y="90" text-anchor="middle">Menu</text>
+              <text class="cc-sub" x="72" y="106" text-anchor="middle">policy.yaml</text>
+
+              <rect class="cc-box" x="208" y="64" width="128" height="62" rx="6"></rect>
+              <text class="cc-title" x="272" y="90" text-anchor="middle">Solvers</text>
+              <text class="cc-sub" x="272" y="106" text-anchor="middle">diverse pair</text>
+
+              <rect class="cc-box" x="408" y="64" width="128" height="62" rx="6"></rect>
+              <text class="cc-title" x="472" y="90" text-anchor="middle">Repro-verifier</text>
+              <text class="cc-sub" x="472" y="106" text-anchor="middle">quality lever</text>
+
+              <rect class="cc-box" x="608" y="64" width="128" height="62" rx="6"></rect>
+              <text class="cc-title" x="672" y="90" text-anchor="middle">Governor</text>
+              <text class="cc-sub" x="672" y="106" text-anchor="middle">cost lever</text>
+
+              <!-- Arrows between boxes (gaps widened so labels clear the boxes) -->
+              <line class="cc-line" x1="136" y1="95" x2="206" y2="95" marker-end="url(#cc-arrow)"></line>
+              <text class="cc-lbl" x="172" y="86" text-anchor="middle">selects</text>
+
+              <line class="cc-line" x1="336" y1="95" x2="406" y2="95" marker-end="url(#cc-arrow)"></line>
+              <text class="cc-lbl" x="372" y="86" text-anchor="middle">candidate</text>
+
+              <line class="cc-line" x1="536" y1="95" x2="606" y2="95" marker-end="url(#cc-arrow)"></line>
+              <text class="cc-lbl" x="572" y="86" text-anchor="middle">grade</text>
+
+              <!-- Governor terminal outputs -->
+              <line class="cc-line" x1="736" y1="88" x2="776" y2="74" marker-end="url(#cc-arrow)"></line>
+              <text class="cc-out" x="783" y="77">ship</text>
+
+              <line class="cc-line" x1="736" y1="102" x2="776" y2="116" marker-end="url(#cc-arrow)"></line>
+              <text class="cc-out" x="783" y="119">hand back</text>
+
+              <!-- Escalate: feedback loop back to the solvers, resumed at a stronger tier -->
+              <path class="cc-fb" d="M672,126 L672,180 L272,180 L272,127" marker-end="url(#cc-arrow-accent)"></path>
+              <text class="cc-fb-lbl" x="472" y="173" text-anchor="middle">escalate · stronger tier</text>
+            </svg>
+            <figcaption style="font:italic 12px/1.5 var(--serif, Georgia, serif);color:var(--text-muted, #6b6a64);text-align:center;margin:12px auto 0;max-width:52ch;">The deployable anatomy: a calibrated menu selects a solver configuration; a reproduction verifier keeps the patches it confirms (the quality lever); and a governor reads the verifier and regression-suite signals to ship, hand back, or escalate, which loops back to resume the solver at a stronger model tier (the cost lever).</figcaption>
+          </figure>
+
+          <p>The framework also reports a stopping signal and the honest test that limits it. When two diverse configurations both fail the same task at one model tier, that task is hard at that tier. Deployed as a single-tier rule that abandons on agreement, the signal adds no resolves over its best configuration and costs more, so it is retired as a first-class negative result. Its value is at the tier boundary, where escalating the flagged set one model tier up recovers most of it (78 to 82 percent).</p>
+
+          <ul class="doc-stats" aria-label="Headline results">
+            <li>
+              <span class="stat-num"><span class="nowrap">+20</span></span>
+              <span class="stat-label">more SWE-bench Lite instances resolved than the matched Agentless baseline (172 against 152 of 300), at 13.8% lower cost per resolve</span>
+            </li>
+            <li>
+              <span class="stat-num">$0.56</span>
+              <span class="stat-label">cost per resolve at the bounded strong-tier setting (128 of 150), under the unbounded mid-tier baseline's <span class="nowrap">$0.63</span> (111 of 150)</span>
+            </li>
+            <li>
+              <span class="stat-num">0</span>
+              <span class="stat-label">net resolves added by the single-tier abandon-on-agreement controller, reported as a first-class negative result and retired</span>
+            </li>
+          </ul>
+
+          <p>Code-Capsules extends the predecessor framework Agent Capsules from multi-agent research pipelines to single-session coding agents. It ships behind eight extension primitives and a vendor-agnostic model runtime, with working implementations for Anthropic, OpenAI, and Google, so deployers can re-derive the menu on their own workload. The headline claims reproduce offline from committed evaluation data.</p>
+        </div>
+
+        <section class="doc-value" aria-labelledby="cc-in-practice">
+          <h2 class="doc-value-label" id="cc-in-practice">In practice</h2>
+          <ul>
+            <li><strong>For an individual developer:</strong> pick the cheapest menu entry that clears your pass-rate bar and run that single configuration. Running a second configuration on the same task nearly doubles cost for little gain.</li>
+            <li><strong>For a cloud or platform operator:</strong> run one menu entry across the batch and let the regression-suite gate decide which failures are worth escalating to a stronger model tier.</li>
+            <li><strong>For research:</strong> a leak-free evaluation protocol, where deployable signals drive every control decision and the held-out verdict only scores, alongside a first-class negative result. Both generalize beyond this framework.</li>
+          </ul>
+        </section>
+        <div class="doc-actions">
+          <a class="open-canonical" href="https://github.com/aray-17/code-capsules/blob/main/paper/paper.pdf" target="_blank" rel="noopener noreferrer">Read the paper (PDF)<span class="visually-hidden"> (opens in new tab)</span> <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="open-secondary" href="https://github.com/aray-17/code-capsules" target="_blank" rel="noopener noreferrer">View code on GitHub<span class="visually-hidden"> (opens in new tab)</span> <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="doc-related">Submitted to arXiv on June 24, 2026; the arXiv link will be added when it posts. The code state cited in the paper is tagged <code>v1.0-arxiv</code>, and the headline claims reproduce offline from committed evaluation data.</p>
+      </article>
+    </main>
+  </div>
+  <style>
+    .doc-header h1 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.005em;
+      margin: 0 0 1rem;
+    }
+    .doc-meta {
+      font: 400 11px/1.5 var(--mono);
+      color: var(--text-faint);
+      margin: 0 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+    }
+    .doc-meta div { display: inline; }
+    .doc-meta dt {
+      display: inline;
+      margin-right: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .doc-meta dd { display: inline; margin: 0; color: var(--text-muted); }
+    .doc-body p { font-size: 14px; line-height: 1.65; margin: 0 0 1rem; }
+    .doc-figure { margin: 1.5rem 0 1.75rem; }
+    .doc-tldr {
+      font-family: var(--serif);
+      font-size: 17px !important;
+      line-height: 1.45 !important;
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border-left: 2px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 4%, transparent);
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 1.5rem !important;
+    }
+    .doc-tldr em { font-style: italic; }
+    .doc-stats {
+      list-style: none;
+      padding: 0;
+      margin: 1.25rem 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .doc-stats li {
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+    .nowrap { white-space: nowrap; }
+    .doc-related {
+      font-size: 12.5px !important;
+      color: var(--text-muted);
+      padding-top: 0.75rem;
+      margin-top: 1.25rem !important;
+      border-top: 1px dashed var(--rule);
+    }
+    .doc-related code { font: 400 11.5px/1 var(--mono); color: var(--text); }
+    .doc-related a { color: var(--text-muted); text-decoration-color: var(--rule); }
+    .doc-related a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+    .doc-actions {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .open-canonical {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+    .open-canonical:hover { filter: brightness(1.08); }
+    .open-canonical:hover .arrow { transform: translate(2px, -2px); }
+    .open-canonical .arrow { display: inline-block; transition: transform 160ms ease; }
+    @media (prefers-color-scheme: dark) { .open-canonical { color: var(--bg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .open-canonical, .open-canonical .arrow { transition: none; }
+    }
+  </style>
+</body>
+</html>

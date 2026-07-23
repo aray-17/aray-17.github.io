@@ -1,4 +1,4 @@
-// main.js — modal opener and history binding.
+// main.js: modal opener and history binding.
 // No third-party deps. Loaded with `defer` so DOM is ready by execution.
 
 const MODAL_ID = 'doc-modal';

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent Capsules — Aninda Ray</title>
+  <title>Agent Capsules · Aninda Ray</title>
   <meta name="description" content="A research paper on quality-gated granularity control for multi-agent LLM pipelines.">
   <meta name="robots" content="index, follow, noarchive">
   <link rel="canonical" href="https://anindaray.com/research/agent-capsules/">
@@ -16,7 +16,7 @@
       --text-faint: #5d5b54;
       --rule: rgba(28, 28, 26, 0.10);
       --accent: #1f4ec5;
-      --focus: #ff6b00;
+      --focus: #d35400;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       --serif: "Iowan Old Style", "Charter", Georgia, Cambria, serif;
       --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -127,7 +127,7 @@
       background: none;
       color: var(--text);
       text-decoration: none;
-      border: 1px solid var(--rule);
+      border: 1px solid var(--text-muted);
       border-radius: 4px;
       font-size: 13px;
       font-weight: 500;
@@ -176,7 +176,7 @@
 </head>
 <body>
   <div class="page-frame">
-    <p class="back-link"><a href="/">← Aninda Ray</a></p>
+    <p class="back-link"><a href="/"><span aria-hidden="true">←</span> Aninda Ray</a></p>
     <main>
       <article class="doc">
         <header class="doc-header">
@@ -190,11 +190,11 @@
         </header>
 
         <div class="doc-body">
-          <p class="doc-tldr">A 14-agent pipeline runs at roughly half the input tokens with quality intact — by knowing when to step <em>back</em> from compound execution toward per-agent dispatch, rather than rewriting merged prompts.</p>
+          <p class="doc-tldr">A 14-agent pipeline runs at roughly half the input tokens with quality intact. The trick is knowing when to step <em>back</em> from compound execution toward per-agent dispatch instead of rewriting merged prompts.</p>
 
           <p>Multi-agent LLM pipelines normally issue one call per agent. Compound execution merges agents into fewer calls to save tokens, but naive merging silently degrades quality through tool loss and prompt compression.</p>
 
-          <p>Agent Capsules treats execution as an optimization problem with empirical quality constraints. The runtime instruments coordination overhead per group, scores composition opportunity, picks among three execution modes (standard compound, two-phase compound, or sequential per-agent), and gates every mode switch on rolling-mean output quality. A controlled negative result confirms that injecting more context into a merged call worsens compression rather than relieving it — so the escalation ladder recovers quality by moving toward per-agent dispatch rather than rewriting merged prompts.</p>
+          <p>Agent Capsules treats execution as an optimization problem with empirical quality constraints. The runtime instruments coordination overhead per group, scores composition opportunity, picks among three execution modes (standard compound, two-phase compound, or sequential per-agent), and gates every mode switch on rolling-mean output quality. A controlled negative result confirms that injecting more context into a merged call worsens compression rather than relieving it, so the escalation ladder recovers quality by moving toward per-agent dispatch instead of rewriting merged prompts.</p>
 
           <figure class="doc-figure">
             <img loading="lazy" decoding="async" src="/research/agent-capsules/figures/fig_architecture.png" alt="Agent Capsules runtime: per-request data flow through compiler, executor, adapter, and provider; cross-request control loop from telemetry to evaluator to controller, feeding mode overrides back to the executor.">
@@ -215,11 +215,11 @@
             </li>
           </ul>
 
-          <p>Even before compound mode fires, the runtime matches both hand-tuned and compile-time baselines through automatic policy resolution, cache-aligned prompts, and topology-aware context injection — without per-model configuration.</p>
+          <p>Even before compound mode fires, the runtime matches both hand-tuned and compile-time baselines through automatic policy resolution, cache-aligned prompts, and topology-aware context injection, with no per-model configuration.</p>
         </div>
 
         <section class="doc-value" aria-label="In practice">
-          <p class="doc-value-label">In practice</p>
+          <h2 class="doc-value-label">In practice</h2>
           <ul>
             <li><strong>For developers building multi-agent LLM pipelines:</strong> a drop-in replacement for hand-tuned orchestration. Write the pipeline once in a compact DSL; the runtime delivers improved quality and explicit control over the cost-versus-quality tradeoff.</li>
             <li><strong>For cloud providers and platform teams:</strong> cost optimizations they can trust. Per-tenant quality floors gate every mode switch, so capacity freed from naive compound execution never dips below an agreed-on quality bar.</li>
@@ -227,8 +227,8 @@
           </ul>
         </section>
         <div class="doc-actions">
-          <a class="open-canonical" href="https://arxiv.org/abs/2605.00410" target="_blank" rel="noopener noreferrer">Open on arXiv <span class="arrow">↗</span></a>
-          <a class="open-secondary" href="https://github.com/aray-17/agent-capsules" target="_blank" rel="noopener noreferrer">View code on GitHub <span class="arrow">↗</span></a>
+          <a class="open-canonical" href="https://arxiv.org/abs/2605.00410" target="_blank" rel="noopener noreferrer">Open on arXiv <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="open-secondary" href="https://github.com/aray-17/agent-capsules" target="_blank" rel="noopener noreferrer">View code on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </article>
     </main>

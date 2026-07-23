@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Service worker configured to serve multiple single page applications — Aninda Ray</title>
+  <title>Service worker configured to serve multiple single page applications · Aninda Ray</title>
   <meta name="description" content="US Patent 11,553,030: Service worker configured to serve multiple single page applications.">
   <meta name="robots" content="index, follow, noarchive">
   <link rel="canonical" href="https://anindaray.com/patent/11553030/">
@@ -16,7 +16,7 @@
       --text-faint: #5d5b54;
       --rule: rgba(28, 28, 26, 0.10);
       --accent: #1f4ec5;
-      --focus: #ff6b00;
+      --focus: #d35400;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       --serif: "Iowan Old Style", "Charter", Georgia, Cambria, serif;
       --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -148,7 +148,7 @@
 </head>
 <body>
   <div class="page-frame">
-    <p class="back-link"><a href="/">← Aninda Ray</a></p>
+    <p class="back-link"><a href="/"><span aria-hidden="true">←</span> Aninda Ray</a></p>
     <main>
       <article class="doc">
         <header class="doc-header">
@@ -163,7 +163,7 @@
           </dl>
         </header>
         <div class="doc-body">
-          <p class="doc-tldr">A single service worker that handles offline, caching, and routing for multiple single-page apps on the same website — instead of each app registering its own.</p>
+          <p class="doc-tldr">A single service worker that handles offline, caching, and routing for multiple single-page apps on the same website, instead of each app registering its own.</p>
           <p>Instead of binding to a single app, the service worker is bound to the root of the website. A router and routing table inside the worker decide which app each incoming URL belongs to and dispatch it to that app's controller.</p>
           <p>Multiple single-page apps living on the same site share one offline / caching / routing layer, instead of each registering and maintaining its own service worker.</p>
           <figure class="doc-figure">
@@ -171,14 +171,14 @@
 </figure>
         </div>
         <section class="doc-value" aria-label="In practice">
-          <p class="doc-value-label">In practice</p>
+          <h2 class="doc-value-label">In practice</h2>
           <ul>
             <li><strong>For end users on a multi-app site:</strong> consistent offline, caching, and routing behavior across every app on the same origin.</li>
-            <li><strong>For platform engineers:</strong> register the service worker once at the origin root and dispatch URLs to the right app via a routing table — instead of each app shipping its own service worker.</li>
+            <li><strong>For platform engineers:</strong> register the service worker once at the origin root and dispatch URLs to the right app via a routing table, instead of each app shipping its own service worker.</li>
           </ul>
         </section>
         <div class="doc-actions">
-          <a class="open-canonical" href="https://patents.google.com/patent/US11553030" target="_blank" rel="noopener noreferrer">Open on Google Patents <span class="arrow">↗</span></a>
+          <a class="open-canonical" href="https://patents.google.com/patent/US11553030" target="_blank" rel="noopener noreferrer">Open on Google Patents <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </article>
     </main>
