@@ -1,6 +1,6 @@
 /* Only what Agent Capsules needs. Everything shared is in /projects/projects.css. */
-.stack { margin-top: 1.25rem; font-size: 15px; font-variant-numeric: tabular-nums; }
-.stack h3 { font-size: 15px; font-weight: 600; }
+.stack { margin-top: 1.25rem; font-size: 14px; font-variant-numeric: tabular-nums; }
+.stack h3 { font-size: 14px; font-weight: 600; }
 .stack h3:not(:first-child) { margin-top: 1.25rem; }
 .stack ul, .kept { list-style: none; padding: 0; }
 .stack li, .kept li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; }
@@ -21,11 +21,11 @@
 .heat th:nth-child(n+3), .heat td:nth-child(n+3) { text-align: right; padding: 0.6rem 0.6rem 0.6rem 0; }
 .heat .pass { font-weight: 600; background: color-mix(in srgb, var(--series-1) 16%, transparent); border-bottom-color: var(--bg); border-left: 2px solid var(--bg); }
 
-.kept { margin-top: 1rem; font-size: 15px; font-variant-numeric: tabular-nums; }
+.kept { margin-top: 1rem; font-size: 14px; font-variant-numeric: tabular-nums; }
 .kept li + li { margin-top: 0.9rem; }
 .kept i { grid-column: 1 / -1; height: 14px; margin: 4px 0 2px; border-radius: 0 4px 4px 0; background: linear-gradient(var(--series-1), var(--series-1)) 0 0 / var(--did) 100% no-repeat, var(--cell); }
-.kept em { grid-column: 1 / -1; font-style: normal; font-size: 14px; color: var(--text-muted); }
-.plot .row-name { font-size: 15px; }
+.kept em { grid-column: 1 / -1; font-style: normal; font-size: 13px; color: var(--text-muted); }
+.plot .row-name { font-size: 14px; }
 #runs .plot, #dspy .plot { margin-top: 1rem; }
 .plot .mean { stroke: var(--text); stroke-width: 2; }
 
