@@ -139,6 +139,7 @@
       color: var(--text-muted);
     }
     .sidebar ul li + li { margin-top: 4px; }
+    .sidebar .org { display: block; } /* role or degree on the first line, employer or school on the next */
     .sidebar a { color: var(--text-muted); }
     .sidebar a:hover { color: var(--accent); }
     .identifiers .label {
@@ -392,8 +393,8 @@
       <section class="background" aria-label="Background">
         <p class="section-label">Background</p>
         <ul>
-          <li>Principal Group Engineering Manager, Microsoft</li>
-          <li>M.S. Computer Science, Georgia Institute of Technology</li>
+          <li>Principal Group Engineering Manager, <span class="org">Microsoft</span></li>
+          <li>M.S. Computer Science, <span class="org">Georgia Institute of Technology</span></li>
         </ul>
       </section>
 

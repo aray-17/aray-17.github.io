@@ -38,7 +38,6 @@
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 1px; }
     /* Starts at the same left edge as the name in the menu, at every width. */
     .page-frame { --frame: 1080px; padding: 3rem max(1.5rem, calc((100% - var(--frame)) / 2 + 1.5rem)) 4rem; }
-    .page-frame main { max-width: 38rem; }
     @media (max-width: 720px) { .page-frame { padding-left: 1rem; padding-right: 1rem; } }
     .doc-header h1 { font: 400 clamp(26px, 3vw, 32px)/1.2 var(--serif); letter-spacing: -0.01em; margin: 0 0 1rem; text-wrap: balance; }
     .doc-meta { font: 400 12px/1.5 var(--mono); color: var(--text-faint); margin: 0 0 2rem; display: flex; flex-wrap: wrap; gap: 4px 18px; }
@@ -140,8 +139,21 @@
     @media (min-width: 1280px) { .site-foot { --frame: 1180px; } }
     @media (min-width: 1600px) { .site-foot { --frame: 1280px; } }
     @media (forced-colors: active) { .site-foot a { color: LinkText; } }
+    /* === Wide screens: the same two columns as the project pages. Text on the left, the drawing on the right, ending under the last menu item. === */
+    @media (max-width: 960px) { .page-frame main { max-width: 38rem; } }
+    @media (min-width: 961px) {
+      .doc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; align-items: start; }
+      .doc-body { display: contents; }
+      .doc > *, .doc-body > * { grid-column: 1; }
+      .doc-body > .doc-figure { grid-column: 2; grid-row: 1 / span 12; margin: 0; }
+      .doc-body > .doc-figure img { width: auto; max-width: 100%; max-height: 640px; margin: 0 0 0 auto; }
+      .doc > .doc-covers { margin: 0.5rem 0 0; }
+    }
     @media print {
       body { background: #fff; color: #000; }
+      .doc { display: block; }
+      .doc-body { display: block; }
+      .doc-figure img { max-height: none !important; margin: 0 auto !important; }
       .site-nav, .skip-link, .doc-actions { display: none; }
       .doc-tldr { background: none; border-left: 2px solid #888; color: #000; padding-left: 0.5rem; }
       .doc-figure img { filter: none !important; max-width: 100%; }
