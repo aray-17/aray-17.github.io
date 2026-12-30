@@ -112,7 +112,7 @@
       margin: 0 auto;
       padding: var(--space-5) var(--space-4);
       display: grid;
-      grid-template-columns: 280px minmax(0, 680px);
+      grid-template-columns: 280px minmax(0, 1fr); /* ends under the last menu item */
       column-gap: var(--space-6);
       align-items: start;
     }
@@ -152,30 +152,12 @@
     }
     /* === Main column === */
     main { min-width: 0; }
-    .hero {
-      margin-bottom: var(--space-4);
-    }
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: 26px;
-      font-weight: 400;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      margin: 0 0 6px;
-      color: var(--text);
-    }
-    .hero .lede {
-      font-size: 14px;
-      font-style: italic;
-      line-height: 1.5;
-      color: var(--text-muted);
-      margin: 0;
-    }
+    .lede { font: italic 400 20px/1.35 var(--serif); color: var(--text); margin-bottom: var(--space-3); }
     .about {
       margin-bottom: var(--space-6);
     }
-    .about p {
-      font-size: 14px;
+    .about p { /* fills the column, and grows with it so that lines do not get too long */
+      font-size: 16px;
       line-height: 1.65;
       color: var(--text);
       margin-bottom: var(--space-3);
@@ -206,7 +188,7 @@
     .entry-title a { color: var(--text); text-decoration-color: var(--text-muted); text-underline-offset: 3px; }
     .entry-title a:hover { color: var(--accent); text-decoration-color: var(--accent); }
     .entry-desc {
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.5;
       color: var(--text-muted);
       margin-bottom: 6px;
@@ -228,10 +210,12 @@
     .entry-meta a { color: var(--text-muted); }
     .entry-meta a:hover { color: var(--accent); }
 
+    .card-text p { text-wrap: pretty; }
+
     /* === Project and research cards === */
     .card { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: var(--space-4) var(--space-5); padding: var(--space-4); border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
     .card + .card { margin-top: var(--space-3); }
-    .card h3 { font: 400 22px/1.2 var(--serif); letter-spacing: -0.005em; margin-bottom: 6px; }
+    .card h3 { font: 400 22px/1.2 var(--serif); letter-spacing: -0.005em; margin-bottom: 6px; text-wrap: balance; }
     .card h3 a { color: var(--text); text-decoration: none; }
     .card h3 a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
     .card-text p { font-size: 14px; line-height: 1.55; color: var(--text-muted); }
@@ -265,6 +249,16 @@
     .site-nav li a[aria-current] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
     @media (max-width: 720px) { .site-nav { top: -4px; padding: 1rem 1rem 12px; } }
     @media (max-width: 430px) { .site-nav { top: -46px; padding-bottom: 8px; margin-bottom: -9px; } .site-nav ul { flex-basis: 100%; } }
+    /* The headline shares one line with the name and the menu, and stays pinned with them. */
+    .site-nav .tagline { margin-right: auto; padding: 2px 0 6px 1rem; border-left: 1px solid var(--text-muted); font: 400 20px/21px var(--serif); letter-spacing: -0.01em; color: var(--text); }
+    @media (max-width: 860px) { .site-nav .tagline { font-size: 17px; } }
+    /* Phones: the name and the headline share the first row, the menu takes the second, and both stay pinned. */
+    @media (max-width: 720px) {
+      .site-nav.has-tagline { top: -16px; padding-bottom: 8px; margin-bottom: -9px; column-gap: 0.75rem; }
+      .site-nav.has-tagline .site-name { line-height: 1.2; }
+      .site-nav.has-tagline .tagline { margin: 0 0 0 auto; padding: 4px 0; border: 0; font-size: clamp(13px, 3.9vw, 17px); }
+      .site-nav.has-tagline ul { flex-basis: 100%; }
+    }
     @media (max-height: 480px) { .site-nav { position: static; } .sidebar { top: var(--space-5); } html { scroll-padding-top: 0; } }
     @media (min-width: 1280px) { .site-nav { --frame: 1180px; } }
     @media (min-width: 1600px) { .site-nav { --frame: 1280px; } }
@@ -331,10 +325,11 @@
     /* === Larger viewports === */
     @media (min-width: 1280px) {
       .page { max-width: 1180px; }
+      .about p { font-size: 17px; }
     }
     @media (min-width: 1600px) {
       .page { max-width: 1280px; }
-      .hero h1 { font-size: 30px; }
+      .about p { font-size: 18px; }
     }
   </style>
   <script type="application/ld+json">
@@ -353,8 +348,9 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav class="site-nav" aria-label="Site" data-nosnippet>
+  <nav class="site-nav has-tagline" aria-label="Site" data-nosnippet>
     <a class="site-name" href="/">Aninda Ray</a>
+    <h1 class="tagline">Engineer. Permanent student.</h1>
     <ul>
       <li><a href="/" aria-current="page">Home</a></li>
       <li><a href="/projects/">Projects</a></li>
@@ -383,10 +379,7 @@
     </div>
 
     <main id="main">
-      <header class="hero" data-nosnippet>
-        <h1>Engineer. Permanent student.</h1>
-        <p class="lede">Owns more keyboards than necessary.</p>
-      </header>
+      <p class="lede" data-nosnippet>Owns more keyboards than necessary.</p>
 
       <section class="about" id="about" aria-label="About">
         <p>Nearly two decades shipping large-scale enterprise software, roughly half of those leading high-performing teams that build it. The work lives inside the productivity suite people rely on every day to do their jobs, with resilience built into the product.</p>
