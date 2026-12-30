@@ -8,6 +8,17 @@
   <meta name="robots" content="index, follow, noarchive">
   <link rel="canonical" href="https://anindaray.com/patent/11936747/">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aninda Ray">
+  <meta property="og:title" content="Cloud-based composable data layer">
+  <meta property="og:description" content="US Patent 11,936,747. One request lets a client app pull data from several backend services, and each service streams its response back on the same connection.">
+  <meta property="og:url" content="https://anindaray.com/patent/11936747/">
+  <meta property="og:image" content="https://anindaray.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://anindaray.com/og-image.png">
   <style>
     :root {
       --bg: #fdfcfa;
@@ -162,6 +173,32 @@
       a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anindaray.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Patents",
+      "item": "https://anindaray.com/#patents"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cloud-based composable data layer",
+      "item": "https://anindaray.com/patent/11936747/"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -193,7 +230,7 @@
           <p>When a client sends a composite request that names actions across two or more backend services, the framework splits the request, sends each part to the right service, and streams the responses back as separate transmissions on the same connection.</p>
           <p>The app reads from one place and does not have to coordinate the separate calls. Each piece can appear as soon as it arrives, so slow parts of the request do not hold up fast ones.</p>
           <figure class="doc-figure">
-            <img loading="lazy" decoding="async" width="3032" height="1960" src="/patent/11936747/figures/fig-1.png" alt="Figure 1 from US 11,936,747: Cloud-based composable data layer">
+            <img decoding="async" width="3032" height="1960" src="/patent/11936747/figures/fig-1.png" alt="Figure 1 from US 11,936,747: Cloud-based composable data layer">
           </figure>
         </div>
         <section class="doc-covers" aria-labelledby="covers">

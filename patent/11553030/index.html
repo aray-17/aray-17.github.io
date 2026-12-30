@@ -8,6 +8,17 @@
   <meta name="robots" content="index, follow, noarchive">
   <link rel="canonical" href="https://anindaray.com/patent/11553030/">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aninda Ray">
+  <meta property="og:title" content="Service worker configured to serve multiple single page applications">
+  <meta property="og:description" content="US Patent 11,553,030. One service worker handles offline use, caching and routing for several single-page apps on the same website, so each app does not register its own.">
+  <meta property="og:url" content="https://anindaray.com/patent/11553030/">
+  <meta property="og:image" content="https://anindaray.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://anindaray.com/og-image.png">
   <style>
     :root {
       --bg: #fdfcfa;
@@ -162,6 +173,32 @@
       a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anindaray.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Patents",
+      "item": "https://anindaray.com/#patents"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Service worker configured to serve multiple single page applications",
+      "item": "https://anindaray.com/patent/11553030/"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -194,7 +231,7 @@
           <p>The service worker is registered at the root of the website. A router and a routing table inside it decide which app each web address belongs to and pass the request to that app's controller.</p>
           <p>All the single-page apps on the site share one layer for offline use, caching and routing.</p>
           <figure class="doc-figure">
-            <img loading="lazy" decoding="async" width="2910" height="1888" src="/patent/11553030/figures/fig-1.png" alt="Figure 1 from US 11,553,030: Service worker configured to serve multiple single page applications">
+            <img decoding="async" width="2910" height="1888" src="/patent/11553030/figures/fig-1.png" alt="Figure 1 from US 11,553,030: Service worker configured to serve multiple single page applications">
           </figure>
         </div>
         <section class="doc-covers" aria-labelledby="covers">

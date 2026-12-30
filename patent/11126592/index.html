@@ -8,6 +8,17 @@
   <meta name="robots" content="index, follow, noarchive">
   <link rel="canonical" href="https://anindaray.com/patent/11126592/">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aninda Ray">
+  <meta property="og:title" content="Rapid indexing of document tags">
+  <meta property="og:description" content="US Patent 11,126,592. Indexes document tags using both text and graph storage, so adding or changing a tag is immediately searchable without re-scanning every document.">
+  <meta property="og:url" content="https://anindaray.com/patent/11126592/">
+  <meta property="og:image" content="https://anindaray.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://anindaray.com/og-image.png">
   <style>
     :root {
       --bg: #fdfcfa;
@@ -162,6 +173,32 @@
       a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anindaray.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Patents",
+      "item": "https://anindaray.com/#patents"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Rapid indexing of document tags",
+      "item": "https://anindaray.com/patent/11126592/"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -193,7 +230,7 @@
           <p>When a tag arrives, it is stored two ways at once: as its own searchable document in a text index, and as a node in a graph index that records the relationship between the tag and the document it describes.</p>
           <p>Either index can answer queries directly, so a change to a tag does not trigger a full reindex of the content.</p>
           <figure class="doc-figure">
-            <img loading="lazy" decoding="async" width="2387" height="1908" src="/patent/11126592/figures/fig-1.png" alt="Figure 1 from US 11,126,592: Rapid indexing of document tags">
+            <img decoding="async" width="2387" height="1908" src="/patent/11126592/figures/fig-1.png" alt="Figure 1 from US 11,126,592: Rapid indexing of document tags">
           </figure>
         </div>
         <section class="doc-covers" aria-labelledby="covers">

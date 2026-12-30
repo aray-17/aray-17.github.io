@@ -8,6 +8,17 @@
   <meta name="robots" content="index, follow, noarchive">
   <link rel="canonical" href="https://anindaray.com/patent/12688297/">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aninda Ray">
+  <meta property="og:title" content="Application integration system and method">
+  <meta property="og:description" content="US Patent 12,688,297. Fetches an embedded web app's address and all of its valid domains in a single call while the host application starts, so opening the app later does not wait on a lookup.">
+  <meta property="og:url" content="https://anindaray.com/patent/12688297/">
+  <meta property="og:image" content="https://anindaray.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://anindaray.com/og-image.png">
   <style>
     :root {
       --bg: #fdfcfa;
@@ -162,6 +173,32 @@
       a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anindaray.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Patents",
+      "item": "https://anindaray.com/#patents"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Application integration system and method",
+      "item": "https://anindaray.com/patent/12688297/"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -194,7 +231,7 @@
           <p>The patent changes a call the host already makes at startup to get the web address, so the same call returns the valid domains too. Behind it, the service asks a content management service for the tenant's sites and builds one list, with the root site's address first and the valid domains after it. The list goes back to the host during startup.</p>
           <p>The list then has two uses. It fills in the placeholders that the app's manifest holds in place of real addresses. It is also what an iFrame's address is checked against, and the iFrame is built only when the address matches. The service can cache the list as well.</p>
           <figure class="doc-figure">
-            <img loading="lazy" decoding="async" width="2705" height="1925" src="/patent/12688297/figures/fig-2.png" alt="Figure 2 from US 12,688,297: Application integration system and method">
+            <img decoding="async" width="2705" height="1925" src="/patent/12688297/figures/fig-2.png" alt="Figure 2 from US 12,688,297: Application integration system and method">
           </figure>
         </div>
         <section class="doc-covers" aria-labelledby="covers">

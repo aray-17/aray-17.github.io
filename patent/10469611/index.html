@@ -8,6 +8,17 @@
   <meta name="robots" content="index, follow, noarchive">
   <link rel="canonical" href="https://anindaray.com/patent/10469611/">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aninda Ray">
+  <meta property="og:title" content="Reduced page load time utilizing cache storage">
+  <meta property="og:description" content="US Patent 10,469,611. Shows the last-known version of a page region immediately, fetches the fresh version in the background, and updates the region when new data arrives.">
+  <meta property="og:url" content="https://anindaray.com/patent/10469611/">
+  <meta property="og:image" content="https://anindaray.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://anindaray.com/og-image.png">
   <style>
     :root {
       --bg: #fdfcfa;
@@ -162,6 +173,32 @@
       a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anindaray.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Patents",
+      "item": "https://anindaray.com/#patents"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Reduced page load time utilizing cache storage",
+      "item": "https://anindaray.com/patent/10469611/"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -193,7 +230,7 @@
           <p>The cache lives in a per-user partition of local storage. When a UI region requests content, the runtime returns whatever is most recently cached for that region, with the same layout and presentation as last time, so something useful appears immediately.</p>
           <p>After that initial paint, fresh content is fetched in the background. If it differs from the cached version, the region updates in place, and the new version is written to the cache for the next visit.</p>
           <figure class="doc-figure">
-            <img loading="lazy" decoding="async" width="2115" height="3169" src="/patent/10469611/figures/fig-1.png" alt="Figure 1 from US 10,469,611: Reduced page load time utilizing cache storage">
+            <img decoding="async" width="2115" height="3169" src="/patent/10469611/figures/fig-1.png" alt="Figure 1 from US 10,469,611: Reduced page load time utilizing cache storage">
           </figure>
         </div>
         <section class="doc-covers" aria-labelledby="covers">

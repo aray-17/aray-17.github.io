@@ -8,6 +8,17 @@
   <meta name="robots" content="index, follow, noarchive">
   <link rel="canonical" href="https://anindaray.com/patent/12278881/">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aninda Ray">
+  <meta property="og:title" content="Domain agnostic offline runtime for single page applications">
+  <meta property="og:description" content="US Patent 12,278,881. Lets several single-page web apps keep working offline, even across different domains, without each app building its own offline support.">
+  <meta property="og:url" content="https://anindaray.com/patent/12278881/">
+  <meta property="og:image" content="https://anindaray.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://anindaray.com/og-image.png">
   <style>
     :root {
       --bg: #fdfcfa;
@@ -162,6 +173,32 @@
       a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anindaray.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Patents",
+      "item": "https://anindaray.com/#patents"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Domain agnostic offline runtime for single page applications",
+      "item": "https://anindaray.com/patent/12278881/"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -193,7 +230,7 @@
           <p>A synchronization engine fetches a working set of user data and app resources from the server and keeps it current locally. That set can span apps across multiple domains, all scoped to the user's account.</p>
           <p>When the network goes away, the synchronization engine serves requests from the cached set. Apps render normally using the local data and resources, keeping the experience consistent whether the device is online or offline.</p>
           <figure class="doc-figure">
-            <img loading="lazy" decoding="async" width="2974" height="1952" src="/patent/12278881/figures/fig-1.png" alt="Figure 1 from US 12,278,881: Domain agnostic offline runtime for single page applications">
+            <img decoding="async" width="2974" height="1952" src="/patent/12278881/figures/fig-1.png" alt="Figure 1 from US 12,278,881: Domain agnostic offline runtime for single page applications">
           </figure>
         </div>
         <section class="doc-covers" aria-labelledby="covers">
