@@ -2,18 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://anindaray.com/</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://anindaray.com/research/code-capsules/</loc>
-    <lastmod>2026-06-25</lastmod>
+    <loc>https://anindaray.com/projects/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://anindaray.com/projects/ort-web-custom/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://anindaray.com/projects/code-capsules/</loc>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://anindaray.com/research/agent-capsules/</loc>
     <lastmod>2026-06-25</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://anindaray.com/patent/12688297/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://anindaray.com/patent/12278881/</loc>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performance Optimizations for ONNX Runtime Web · Aninda Ray</title>
+  <meta name="description" content="Runs small language models in the browser, and writes answers 7 to 15 times faster than the library it is built on. Code and measurements.">
+  <meta name="robots" content="index, follow, noarchive">
+  <link rel="canonical" href="https://anindaray.com/projects/ort-web-custom/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/projects/projects.css">
+  <script type="module" src="/projects/projects.js"></script>
+  <script type="module" blocking="render" src="/projects/ort-web-custom/charts.js"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aninda Ray">
+  <meta property="og:title" content="Performance Optimizations for ONNX Runtime Web">
+  <meta property="og:description" content="Writes answers 7 to 15 times faster than the library it is built on. Code and measurements.">
+  <meta property="og:url" content="https://anindaray.com/projects/ort-web-custom/">
+  <meta property="og:image" content="https://anindaray.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://anindaray.com/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Performance Optimizations for ONNX Runtime Web",
+  "alternateName": "ort-web-custom",
+  "url": "https://anindaray.com/projects/ort-web-custom/",
+  "codeRepository": "https://github.com/aray-17/ort-web-custom",
+  "programmingLanguage": ["C++", "JavaScript", "Python"],
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "author": { "@type": "Person", "name": "Aninda Ray", "sameAs": "https://orcid.org/0009-0007-3029-8265" }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav has-back" aria-label="Site" data-nosnippet>
+    <a class="site-name" href="/">Aninda Ray</a>
+    <a class="back" href="/projects/"><span aria-hidden="true">←</span> All projects</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/" aria-current="true">Projects</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#patents">Patents</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <div class="wide">
+      <div class="opening">
+        <header>
+          <h1>Performance Optimizations for ONNX Runtime Web</h1>
+          <p class="lead">Runs small language models in the browser, and writes answers 7 to 15 times faster than the library it is built on.</p>
+          <p class="muted">The model runs on the user's device, so nothing they type leaves it.</p>
+          <p class="muted">To save space, these models store each weight in 4 bits. ONNX Runtime Web, or onnxruntime-web, is Microsoft's library for running models in a web page. It has no code for multiplying by such small weights on a computer's main processor. It expands the whole model to full size again for every token it writes. A token is a word or part of a word. This project, called ort-web-custom on GitHub, adds the missing code, which works on the small weights as they are.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/aray-17/ort-web-custom" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn quiet" href="https://github.com/aray-17/ort-web-custom/blob/main/docs/FINDINGS.md" target="_blank" rel="noopener noreferrer">All the measurements<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="small muted basis">Measured on an Apple M1 Pro laptop, with the same model files and settings on both sides.</p>
+        </header>
+
+        <section aria-labelledby="race-title">
+          <h2 class="fig-title" id="race-title">Nine models, with and without the new code</h2>
+          <div class="menu" id="race">
+            <fieldset hidden>
+              <legend class="visually-hidden">What to compare</legend>
+            </fieldset>
+            <p class="legend" aria-hidden="true"><span><i class="ours"></i>ort-web-custom</span><span><i></i>Stock onnxruntime-web</span></p>
+            <p class="axis-y">Tokens per second. A longer bar is faster.</p>
+            <ul class="race" role="list" aria-labelledby="race-title">
+              <li><span>LFM3 1.7B</span><span class="two"><span class="ours"><i style="--w:0.4113"></i><span><span class="visually-hidden">ort-web-custom </span>18.7</span></span><span><i style="--w:0.0268"></i><span><span class="visually-hidden">stock </span>1.2</span></span></span><b>15.3x</b></li>
+              <li><span>Llama 3.2 3B</span><span class="two"><span class="ours"><i style="--w:0.1769"></i><span><span class="visually-hidden">ort-web-custom </span>8.1</span></span><span><i style="--w:0.0121"></i><span><span class="visually-hidden">stock </span>0.6</span></span></span><b>14.6x</b></li>
+              <li><span>Qwen2.5 1.5B</span><span class="two"><span class="ours"><i style="--w:0.3424"></i><span><span class="visually-hidden">ort-web-custom </span>15.6</span></span><span><i style="--w:0.0261"></i><span><span class="visually-hidden">stock </span>1.2</span></span></span><b>13.1x</b></li>
+              <li><span>Llama 3.2 1B</span><span class="two"><span class="ours"><i style="--w:0.4312"></i><span><span class="visually-hidden">ort-web-custom </span>19.7</span></span><span><i style="--w:0.0377"></i><span><span class="visually-hidden">stock </span>1.7</span></span></span><b>11.4x</b></li>
+              <li><span>Qwen3 1.7B</span><span class="two"><span class="ours"><i style="--w:0.2912"></i><span><span class="visually-hidden">ort-web-custom </span>13.3</span></span><span><i style="--w:0.0271"></i><span><span class="visually-hidden">stock </span>1.2</span></span></span><b>10.7x</b></li>
+              <li><span>Aion 2.3B</span><span class="two"><span class="ours"><i style="--w:0.2304"></i><span><span class="visually-hidden">ort-web-custom </span>10.5</span></span><span><i style="--w:0.0217"></i><span><span class="visually-hidden">stock </span>1.0</span></span></span><b>10.6x</b></li>
+              <li><span>Gemma 3 1B</span><span class="two"><span class="ours"><i style="--w:0.4388"></i><span><span class="visually-hidden">ort-web-custom </span>20.0</span></span><span><i style="--w:0.0427"></i><span><span class="visually-hidden">stock </span>1.9</span></span></span><b>10.3x</b></li>
+              <li><span>Qwen3.5 0.8B</span><span class="two"><span class="ours"><i style="--w:0.4208"></i><span><span class="visually-hidden">ort-web-custom </span>19.2</span></span><span><i style="--w:0.0527"></i><span><span class="visually-hidden">stock </span>2.4</span></span></span><b>8.0x</b></li>
+              <li><span>Gemma 3 270M</span><span class="two"><span class="ours"><i style="--w:1.0000"></i><span><span class="visually-hidden">ort-web-custom </span>45.6</span></span><span><i style="--w:0.1466"></i><span><span class="visually-hidden">stock </span>6.7</span></span></span><b>6.8x</b></li>
+            </ul>
+            <p class="race-note" aria-live="polite">Between 6.8 and 15.3 times faster. The middle model gained 10.7 times. Gemma 3 270M gained least, because less of its time goes on the step that was sped up.</p>
+          </div>
+        </section>
+      </div>
+
+      <details class="numbers" id="numbers" open>
+        <summary>All nine models as a table</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="All nine models">
+          <table class="counts">
+            <thead>
+              <tr><th scope="col" rowspan="2">Model</th><th scope="colgroup" colspan="3">Writing, tokens per second</th><th scope="colgroup" colspan="3">Reading, tokens per second</th><th scope="colgroup" colspan="3">Memory, MB</th></tr>
+              <tr><th scope="col">Custom</th><th scope="col">Stock</th><th scope="col">Change</th><th scope="col">Custom</th><th scope="col">Stock</th><th scope="col">Change</th><th scope="col">Custom</th><th scope="col">Stock</th><th scope="col">Change</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">LFM3 1.7B</th><td>18.74</td><td>1.22</td><td>15.3x</td><td>41.2</td><td>45.2</td><td>0.9x</td><td>1,199</td><td>2,174</td><td>45% less</td></tr>
+              <tr><th scope="row">Llama 3.2 3B</th><td>8.06</td><td>0.55</td><td>14.6x</td><td>19.1</td><td>17.1</td><td>1.1x</td><td>2,434</td><td>3,841</td><td>37% less</td></tr>
+              <tr><th scope="row">Qwen2.5 1.5B</th><td>15.60</td><td>1.19</td><td>13.1x</td><td>40.7</td><td>40.3</td><td>1.0x</td><td>1,313</td><td>2,107</td><td>38% less</td></tr>
+              <tr><th scope="row">Llama 3.2 1B</th><td>19.65</td><td>1.72</td><td>11.4x</td><td>47.8</td><td>54.6</td><td>0.9x</td><td>1,121</td><td>2,027</td><td>45% less</td></tr>
+              <tr><th scope="row">Qwen3 1.7B</th><td>13.27</td><td>1.24</td><td>10.7x</td><td>34.2</td><td>39.9</td><td>0.9x</td><td>1,459</td><td>2,550</td><td>43% less</td></tr>
+              <tr><th scope="row">Aion 2.3B</th><td>10.50</td><td>0.99</td><td>10.6x</td><td>30.4</td><td>27.7</td><td>1.1x</td><td>1,700</td><td>3,298</td><td>48% less</td></tr>
+              <tr><th scope="row">Gemma 3 1B</th><td>20.00</td><td>1.94</td><td>10.3x</td><td>58.5</td><td>59.3</td><td>1.0x</td><td>1,003</td><td>2,061</td><td>51% less</td></tr>
+              <tr><th scope="row">Qwen3.5 0.8B</th><td>19.18</td><td>2.40</td><td>8.0x</td><td>103.3</td><td>105.2</td><td>1.0x</td><td>682</td><td>1,585</td><td>57% less</td></tr>
+              <tr><th scope="row">Gemma 3 270M</th><td>45.57</td><td>6.68</td><td>6.8x</td><td>159.3</td><td>182.5</td><td>0.9x</td><td>420</td><td>1,059</td><td>60% less</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted measure table-note">Custom is ort-web-custom, and stock is onnxruntime-web 1.30.0 as published. Memory is the WebAssembly memory in use at the end of the test. The tests ran in Node, which loads the same runtime file as the browser.</p>
+      </details>
+
+      <section class="band" aria-labelledby="side-h">
+        <div class="measure">
+          <h2 id="side-h">The same question, side by side</h2>
+          <p style="margin-top:0.75rem">Both sides run Qwen2.5 1.5B in the project's workbench and write the same answer, word for word. ort-web-custom finished in 5.0 seconds. Stock onnxruntime-web took 58.6, and its memory rose from 1,153 to 2,041 MB as it started to answer.</p>
+        </div>
+        <figure class="clip">
+          <div class="frame">
+            <video src="/projects/ort-web-custom/stock-vs-custom.mp4" poster="/projects/ort-web-custom/stock-vs-custom.webp" width="1760" height="1120" muted loop playsinline controls preload="none" aria-label="Screen recording, no sound. Two copies of the workbench get the same question and write the same four-step answer. ort-web-custom finishes in 5.0 seconds using 1,154 MB of memory. Stock onnxruntime-web finishes in 58.6 seconds using 2,041 MB."></video>
+          </div>
+          <figcaption>Recorded on an Apple M1 Pro, one after the other, so that neither slowed the other down. Real speed until the faster one is done, then fast-forwarded.</figcaption>
+        </figure>
+      </section>
+
+      <section class="band" aria-labelledby="how-h">
+        <h2 id="how-h">How it works</h2>
+        <div class="scroll diagram" tabindex="0" role="region" aria-label="Diagram of the two ways to write a token">
+          <svg viewBox="0 4 848 260" role="img" aria-labelledby="fig-title" aria-describedby="fig-desc">
+            <title id="fig-title">How each version writes a token</title>
+            <desc id="fig-desc">Stock onnxruntime-web takes the 4-bit weights, expands the whole model to full size, multiplies and gives the next token. It repeats all of that for every token. ort-web-custom multiplies by the 4-bit weights directly and gives the next token, so only the multiplying repeats.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)"></path></marker>
+              <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path></marker>
+            </defs>
+            <text class="cc-out" x="8" y="22">Stock onnxruntime-web</text>
+            <rect class="cc-box" x="8" y="34" width="164" height="58" rx="6"></rect>
+            <text class="cc-title" x="90" y="59" text-anchor="middle">4-bit weights</text>
+            <text class="cc-sub" x="90" y="76" text-anchor="middle">small to store</text>
+            <line class="cc-line" x1="172" y1="63" x2="226" y2="63" marker-end="url(#arrow)"></line>
+            <rect class="cc-box" x="228" y="34" width="172" height="58" rx="6"></rect>
+            <text class="cc-title" x="314" y="59" text-anchor="middle">Expand</text>
+            <text class="cc-sub" x="314" y="76" text-anchor="middle">the whole model, to full size</text>
+            <line class="cc-line" x1="400" y1="63" x2="454" y2="63" marker-end="url(#arrow)"></line>
+            <rect class="cc-box" x="456" y="34" width="164" height="58" rx="6"></rect>
+            <text class="cc-title" x="538" y="59" text-anchor="middle">Multiply</text>
+            <text class="cc-sub" x="538" y="76" text-anchor="middle">by full-size weights</text>
+            <line class="cc-line" x1="620" y1="63" x2="674" y2="63" marker-end="url(#arrow)"></line>
+            <rect class="cc-box" x="676" y="34" width="164" height="58" rx="6"></rect>
+            <text class="cc-title" x="758" y="59" text-anchor="middle">Next token</text>
+            <text class="cc-sub" x="758" y="76" text-anchor="middle">a word or part of one</text>
+            <path class="cc-line" stroke-dasharray="4 3" d="M758,92 L758,116 L314,116 L314,94" marker-end="url(#arrow)"></path>
+            <text class="cc-lbl" x="536" y="110" text-anchor="middle">again for every token</text>
+            <text class="cc-out" x="8" y="162">ort-web-custom</text>
+            <rect class="cc-box" x="8" y="174" width="164" height="58" rx="6"></rect>
+            <text class="cc-title" x="90" y="199" text-anchor="middle">4-bit weights</text>
+            <text class="cc-sub" x="90" y="216" text-anchor="middle">small to store</text>
+            <line class="cc-line" x1="172" y1="203" x2="454" y2="203" marker-end="url(#arrow)"></line>
+            <text class="cc-lbl" x="314" y="194" text-anchor="middle">nothing to expand</text>
+            <rect class="cc-box cc-box--accent" x="456" y="174" width="164" height="58" rx="6"></rect>
+            <text class="cc-title" x="538" y="199" text-anchor="middle">Multiply</text>
+            <text class="cc-sub" x="538" y="216" text-anchor="middle">by the 4-bit weights</text>
+            <line class="cc-line" x1="620" y1="203" x2="674" y2="203" marker-end="url(#arrow)"></line>
+            <rect class="cc-box" x="676" y="174" width="164" height="58" rx="6"></rect>
+            <text class="cc-title" x="758" y="199" text-anchor="middle">Next token</text>
+            <text class="cc-sub" x="758" y="216" text-anchor="middle">a word or part of one</text>
+            <path class="cc-fb" d="M758,232 L758,256 L538,256 L538,234" marker-end="url(#arrow-accent)"></path>
+            <text class="cc-fb-lbl" x="648" y="250" text-anchor="middle">again for every token</text>
+          </svg>
+        </div>
+        <ol class="steps">
+          <li><h3>Convert</h3><p>A script downloads a published model and repacks it so that it fits in a browser. Llama 3.2 3B went from 3.17 to 2.16 GiB.</p></li>
+          <li><h3>Load</h3><p>The page loads the model and a modified copy of onnxruntime-web. A ready-made copy is in the repository.</p></li>
+          <li><h3>Multiply</h3><p>Nearly all the work is multiplying by the weights. The new code does this on the 4-bit values, and shares the work across several threads.</p></li>
+          <li><h3>Answer</h3><p>The engine picks the next token and repeats. It remembers the conversation, so each turn only reads the new text.</p></li>
+        </ol>
+      </section>
+
+      <section class="band" aria-labelledby="checked">
+        <div class="pair">
+          <div>
+            <h2 id="checked">Checked against the original models</h2>
+            <p>Faster code only helps if the answers stay the same. Each model was run through a set conversation recorded from native onnxruntime, the version that runs outside the browser, and every token it wrote was compared. Six of the nine models matched exactly, and the other three matched at least 97.8%.</p>
+            <p>On Gemma 3 1B, all 100 answers to a set of benchmark questions matched too.</p>
+            <p class="small muted">These checks would show a fault in the new code. They do not rule out a different word now and then, where two are almost equally likely. Qwen2.5 1.5B was checked on one 32-token answer. Aion is published only in a 16-bit form, so it was checked against a 32-bit copy. Against the 16-bit original it matched 72 of 84 tokens.</p>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Models that run, and how each was checked">
+            <table class="counts narrow">
+              <thead><tr><th scope="col">Model</th><th scope="col">Size</th><th scope="col">Tokens that matched</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Qwen3.5 0.8B</th><td>0.52 GiB</td><td>114 of 114</td></tr>
+                <tr><th scope="row">Qwen3 1.7B</th><td>1.20 GiB</td><td>83 of 84</td></tr>
+                <tr><th scope="row">Qwen2.5 1.5B</th><td>1.07 GiB</td><td>32 of 32</td></tr>
+                <tr><th scope="row">Qwen2.5 Coder 3B</th><td>2.14 GB</td><td class="none">not checked</td></tr>
+                <tr><th scope="row">Gemma 3 270M</th><td>0.26 GiB</td><td>85 of 85</td></tr>
+                <tr><th scope="row">Gemma 3 1B</th><td>0.73 GiB</td><td>84 of 84</td></tr>
+                <tr><th scope="row">Llama 3.2 1B</th><td>0.90 GiB</td><td>91 of 93</td></tr>
+                <tr><th scope="row">Llama 3.2 3B</th><td>2.16 GiB</td><td>97 of 97</td></tr>
+                <tr><th scope="row">LFM3 1.7B</th><td>1.11 GiB</td><td>133 of 135</td></tr>
+                <tr><th scope="row">Aion 2.3B</th><td>1.34 GiB</td><td>80 of 80</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="failed-h">
+        <h2 id="failed-h">What did not work</h2>
+        <div class="trio">
+          <div>
+            <h3>Switching to an older format</h3>
+            <p>onnxruntime-web already has fast code for an older 8-bit format. Converting Qwen2.5 1.5B to it avoids the slow step, but the model then often picked a different word from the original.</p>
+            <dl>
+              <div><dt>4-bit format, kept</dt><dd>100% the same</dd></div>
+              <div><dt>Part of the model converted</dt><dd>84%</dd></div>
+              <div><dt>All of it converted</dt><dd>59%</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>The usual way to add it</h3>
+            <p>onnxruntime has a set place for code like this on other processors. Using it here gave the same answers, but it was slower, and it kept a second copy of the weights.</p>
+            <dl>
+              <div><dt>Speed, usual way</dt><dd>17.5 tokens/s</dd></div>
+              <div><dt>Speed, as released</dt><dd>19.2 tokens/s</dd></div>
+              <div><dt>Extra memory, usual way</dt><dd>295 MB</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>A smaller 16-bit model</h3>
+            <p>A 16-bit version of Qwen2.5 1.5B gave wrong output on the graphics chip. The published original does the same there, so the fault is not in this project. On the main processor it was correct but slow.</p>
+            <dl>
+              <div><dt>Correct on the graphics chip</dt><dd>0 of 8 tokens</dd></div>
+              <div><dt>Correct on the main processor</dt><dd>8 of 8 tokens</dd></div>
+              <div><dt>Speed on the main processor</dt><dd>3.8 tokens/s</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="who-h">
+        <h2 id="who-h">Who it helps</h2>
+        <div class="trio">
+          <div><h3>Web developers</h3><p>Add a small language model to a page without sending text to a server. The repository has the engine, the runtime and a guide to using them in another app.</p></div>
+          <div><h3>People with private text</h3><p>Drafts, notes and records can be worked on where they already are, because the model runs on the same computer.</p></div>
+          <div><h3>Runtime engineers</h3><p>Use it as a worked example of adding WebAssembly code to onnxruntime. The code, the build script and the checks are all there.</p></div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="try-h">
+        <div class="pair">
+          <div>
+            <h2 id="try-h">Try it</h2>
+            <p>It needs git, Node 22 or later and Python 3.12 or later. The smallest model is a download of about 330 MB, and there is nothing to compile. When the server is running, open <code>http://localhost:8765/workbench/</code> in Chrome, Edge or Firefox.</p>
+            <p>The workbench can also run stock onnxruntime-web, so you can make the same comparison on your own computer.</p>
+          </div>
+          <div>
+            <pre tabindex="0" role="region" aria-label="Commands"><code>git clone https://github.com/aray-17/ort-web-custom
+cd ort-web-custom
+npm install
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install onnx numpy
+python3 tools/convert.py --model gemma-3-270m
+python3 serve.py</code></pre>
+          </div>
+        </div>
+        <p class="small muted measure" style="margin-top:2rem">ort-web-custom is a research prototype, and its code is under the Apache 2.0 license. Models are not included, and each keeps its own license. The project is not affiliated with Microsoft, Alibaba Cloud, Google, Meta or Liquid AI.</p>
+      </section>
+
+      <nav class="band more-projects" aria-labelledby="more-h">
+        <h2 class="fig-title" id="more-h">More projects</h2>
+        <p class="muted"><a href="/projects/code-capsules/">Code-Capsules</a><br>Five tested settings for AI coding agents, and when to move to a stronger model.</p>
+        <p><a href="/projects/">All projects <span aria-hidden="true">→</span></a></p>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-foot" data-nosnippet>
+    <p>Get in touch: <a href="mailto:research@anindaray.com">research@anindaray.com</a></p>
+  </footer>
+</body>
+</html>

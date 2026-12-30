@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code-Capsules · Aninda Ray</title>
+  <meta name="description" content="Code-Capsules: five tested settings for AI coding agents, and when to move to a stronger model. Code, data and paper.">
+  <meta name="robots" content="index, follow, noarchive">
+  <link rel="canonical" href="https://anindaray.com/projects/code-capsules/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/projects/projects.css">
+  <link rel="stylesheet" href="/projects/code-capsules/code-capsules.css">
+  <script type="module" src="/projects/projects.js"></script>
+  <script type="module" blocking="render" src="/projects/code-capsules/charts.js"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aninda Ray">
+  <meta property="og:title" content="Code-Capsules: tested settings for AI coding agents">
+  <meta property="og:description" content="Five tested settings, and when to move to a stronger model. Code, data and paper.">
+  <meta property="og:url" content="https://anindaray.com/projects/code-capsules/">
+  <meta property="og:image" content="https://anindaray.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://anindaray.com/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Code-Capsules",
+      "url": "https://anindaray.com/projects/code-capsules/",
+      "codeRepository": "https://github.com/aray-17/code-capsules",
+      "programmingLanguage": "Python",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": { "@type": "Person", "name": "Aninda Ray", "sameAs": "https://orcid.org/0009-0007-3029-8265" }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "headline": "The Economics of Coding Agents: Calibrating the Cost-Quality Frontier",
+      "name": "The Economics of Coding Agents: Calibrating the Cost-Quality Frontier",
+      "url": "https://github.com/aray-17/code-capsules/blob/v1.0-arxiv/paper/paper.pdf",
+      "author": { "@type": "Person", "name": "Aninda Ray", "sameAs": "https://orcid.org/0009-0007-3029-8265" }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav has-back" aria-label="Site" data-nosnippet>
+    <a class="site-name" href="/">Aninda Ray</a>
+    <a class="back" href="/projects/"><span aria-hidden="true">←</span> All projects</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/" aria-current="true">Projects</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#patents">Patents</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <div class="wide">
+      <div class="opening">
+        <header>
+          <h1>Code-Capsules</h1>
+          <p class="lead">Five tested settings for AI coding agents, and when to move to a stronger model.</p>
+          <p class="muted">Coding agents waste money in two ways: on bugs their model will never fix, and on extra turns that do not pay off. Code-Capsules measures both. It keeps five settings worth running, and it shows that when a run fails, a stronger model helps far more than another try with the same one.</p>
+          <p class="muted">On SWE-bench Lite, a public set of 300 real bugs, the Balanced setting fixed 20 more than Agentless, a published bug-fixing system, at 13.8% lower cost per fix.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/aray-17/code-capsules" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn quiet" href="https://github.com/aray-17/code-capsules/blob/v1.0-arxiv/paper/paper.pdf" target="_blank" rel="noopener noreferrer">Read the paper (PDF)<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="small muted basis">SWE-bench Lite takes its bugs from 12 open-source Python projects. Costs are modeled the same way for every setting, and the agent is always given the names of the tests a fix must pass. The benchmark's verdict only scores a result. It never steers the agent.</p>
+        </header>
+
+        <section aria-labelledby="menu-h">
+          <h2 class="fig-title" id="menu-h">What each setting fixed, bug by bug</h2>
+          <p class="small muted">One square per bug, grouped by project. A filled square was fixed. Pick a setting, then point at or tap a square to see which settings fixed that bug.</p>
+          <div class="menu" id="menu" hidden>
+            <fieldset>
+              <legend class="visually-hidden">Setting</legend>
+            </fieldset>
+            <div class="readout" aria-live="polite"></div>
+            <div class="map"></div>
+          </div>
+        </section>
+      </div>
+
+      <details class="numbers" open>
+        <summary>All five settings as a table</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="All five settings">
+          <table class="settings">
+            <thead><tr><th scope="col">Setting</th><th scope="col">Model</th><th scope="col">Turn limit</th><th scope="col">Fixed, first 150</th><th scope="col">Fixed, other 150</th><th scope="col">Cost per attempt</th><th scope="col">Cost per fix</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cost-min</th><td>Claude Sonnet 4.6</td><td>10, and told so</td><td>84</td><td>55</td><td>$0.177</td><td>$0.38</td></tr>
+              <tr><th scope="row">Balanced</th><td>Claude Sonnet 4.6</td><td>10, then 15 more</td><td>98</td><td>74</td><td>$0.445</td><td>$0.78</td></tr>
+              <tr><th scope="row">Quality</th><td>Claude Sonnet 4.6</td><td>100</td><td>111</td><td>93</td><td>$0.512</td><td>$0.75</td></tr>
+              <tr><th scope="row">Quality-max</th><td>Claude Opus 4.7</td><td>20</td><td>128</td><td class="none">not shown</td><td class="none">not shown</td><td class="none">not shown</td></tr>
+              <tr><th scope="row">Ceiling</th><td>Claude Opus 4.7</td><td>100</td><td>138</td><td class="none">not run in full</td><td class="none">not shown</td><td class="none">not shown</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted measure table-note">Quality-max led on the first 150 bugs. The paper reports that it fell behind Quality on the other 150, where the bugs were harder and it ran out of turns. Quality's real cost is slightly higher than shown, because a few runs have no cost recorded. Costs for the two Opus settings are left out because the records do not match the scored runs.</p>
+      </details>
+      <details class="numbers" open>
+        <summary>Bugs fixed in each project as a table</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Bugs fixed in each project">
+          <table class="counts">
+            <thead><tr><th scope="col">Project</th><th scope="col">Bugs</th><th scope="col">Cost-min</th><th scope="col">Balanced</th><th scope="col">Quality</th><th scope="col">Quality-max</th><th scope="col">Ceiling</th><th scope="col">Agentless</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">django</th><td>114</td><td>70</td><td>81</td><td>88</td><td>99</td><td>106</td><td>74</td></tr>
+              <tr><th scope="row">sympy</th><td>77</td><td>26</td><td>37</td><td>47</td><td class="none">not shown</td><td class="none">not shown</td><td>31</td></tr>
+              <tr><th scope="row">matplotlib</th><td>23</td><td>9</td><td>11</td><td>16</td><td>18</td><td>20</td><td>8</td></tr>
+              <tr><th scope="row">scikit-learn</th><td>23</td><td>14</td><td>16</td><td>15</td><td class="none">not shown</td><td class="none">not shown</td><td>14</td></tr>
+              <tr><th scope="row">pytest</th><td>17</td><td>6</td><td>8</td><td>10</td><td class="none">not shown</td><td class="none">not shown</td><td>8</td></tr>
+              <tr><th scope="row">sphinx</th><td>16</td><td>3</td><td>8</td><td>8</td><td class="none">not shown</td><td class="none">not shown</td><td>6</td></tr>
+              <tr><th scope="row">astropy</th><td>6</td><td>3</td><td>3</td><td>3</td><td>4</td><td>5</td><td>3</td></tr>
+              <tr><th scope="row">requests</th><td>6</td><td>2</td><td>0</td><td>6</td><td class="none">not shown</td><td class="none">not shown</td><td>1</td></tr>
+              <tr><th scope="row">pylint</th><td>6</td><td>3</td><td>3</td><td>4</td><td class="none">not shown</td><td class="none">not shown</td><td>2</td></tr>
+              <tr><th scope="row">xarray</th><td>5</td><td>1</td><td>2</td><td>3</td><td class="none">not shown</td><td class="none">not shown</td><td>3</td></tr>
+              <tr><th scope="row">seaborn</th><td>4</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td><td>2</td></tr>
+              <tr><th scope="row">flask</th><td>3</td><td>0</td><td>1</td><td>1</td><td>3</td><td>3</td><td>0</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">All</th><td>300</td><td>139</td><td>172</td><td>204</td><td>128</td><td>138</td><td>152</td></tr></tfoot>
+          </table>
+        </div>
+      </details>
+
+      <section class="band" aria-labelledby="levers-h">
+        <h2 id="levers-h">Model, turns and cost</h2>
+        <div class="pair levers">
+          <div>
+            <h3 class="fig-title" id="turns-h">Extra turns help the cheapest model most</h3>
+            <p class="small muted">First 150 bugs. The 10-turn runs were also told their limit.</p>
+            <div id="turns" hidden>
+              <p class="axis-y">Bugs fixed, out of the first 150</p>
+              <div class="plot"></div>
+              <p class="axis-x">Turn limit</p>
+            </div>
+            <p>With up to 100 turns, Haiku fixed 93 bugs, up from 17 with 10. Opus fixed 109 with only 10 turns, more than Haiku managed with 100.</p>
+          </div>
+          <div>
+            <h3 class="fig-title">More turns also cost more per attempt</h3>
+            <p class="small muted">The three Claude Sonnet settings, on all 300 bugs.</p>
+            <div id="cost" hidden>
+              <p class="axis-y">Bugs fixed, out of 300</p>
+              <div class="plot"></div>
+              <p class="axis-x">Cost per attempt</p>
+            </div>
+            <p>Cost-min is the cheapest way to get a fix, at $0.38 each. Balanced and Quality both cost about twice that, and Quality fixed the most.</p>
+          </div>
+        </div>
+        <details class="numbers" open>
+          <summary>Model and turn limit as a table</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Bugs fixed by model and turn limit">
+            <table class="counts">
+              <thead><tr><th scope="col">Fixed, of the first 150</th><th scope="col">10 turns</th><th scope="col">20 turns</th><th scope="col">40 turns</th><th scope="col">100 turns</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Claude Opus 4.7</th><td>109</td><td>128</td><td>134</td><td>138</td></tr>
+                <tr><th scope="row">Claude Sonnet 4.6</th><td>84</td><td>93</td><td>104</td><td>111</td></tr>
+                <tr><th scope="row">Claude Haiku 4.5</th><td>17</td><td>47</td><td>87</td><td>93</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="band" aria-labelledby="next-h">
+        <h2 id="next-h">When a run fails, change the model</h2>
+        <div class="pair levers">
+          <div>
+            <h3 class="fig-title" id="b3">A stronger model beats more turns</h3>
+            <p class="small muted">Limited to 10 turns, Sonnet left 161 of the 300 bugs unfixed. These are the ones fixed by new runs of up to 100 turns, each starting fresh.</p>
+            <div class="bars">
+              <ul aria-labelledby="b3">
+                <li style="--w:42.9%"><span>Sonnet</span><i></i><b>69</b></li>
+                <li class="opus" style="--w:77%"><span>Opus</span><i></i><b>124</b></li>
+              </ul>
+            </div>
+            <p>Opus costs more per run, so it pays when a fix is worth the extra.</p>
+          </div>
+          <div>
+            <h3 class="fig-title" id="b4">Two failures on one model are the sign</h3>
+            <p class="small muted">In the first 150 bugs, two different Sonnet settings both failed the same 27. These are the ones other runs fixed.</p>
+            <div class="bars">
+              <ul aria-labelledby="b4">
+                <li class="low" style="--w:7.4%"><span>Eight more Sonnet settings, combined</span><i></i><b>2</b></li>
+                <li class="opus" style="--w:77.8%"><span>Opus, one run</span><i></i><b>21</b></li>
+              </ul>
+            </div>
+            <p>With Haiku, two settings both failed 49 bugs, and Opus fixed 40 of them.</p>
+          </div>
+        </div>
+        <p class="small muted measure table-note">Here the benchmark says which runs had failed. In real use the agent has only its own tests to go by, and they are a weaker guide, as <a href="#quitting">quitting early</a> showed.</p>
+      </section>
+
+      <section class="band" id="comparison" aria-labelledby="comparison-h">
+        <div class="pair">
+        <div>
+          <h2 id="comparison-h">Compared with Agentless</h2>
+          <p>Balanced fixed 20 more of the 300 SWE-bench Lite bugs than Agentless, at 13.8% lower cost per fix. Quality, the same model with up to 100 turns, fixed 204, at about the same cost per fix as Balanced.</p>
+          <p class="small muted">Balanced and Agentless both ran Claude Sonnet 4.6, with costs modeled the same way. The gap in bugs fixed is statistically significant (McNemar p = 0.0055). Each side had one advantage that was not measured: Code-Capsules was given the names of the tests a fix must pass, and Agentless had its best attempt picked using the real tests.</p>
+        </div>
+        <div class="bars">
+          <h3 id="b1">Bugs fixed, out of 300</h3>
+          <ul aria-labelledby="b1">
+            <li class="ours" style="--w:57.3%"><span>Code-Capsules</span><i></i><b>172</b></li>
+            <li class="theirs" style="--w:50.7%"><span>Agentless</span><i></i><b>152</b></li>
+          </ul>
+          <h3 id="b2">Cost per fix</h3>
+          <ul aria-labelledby="b2">
+            <li class="ours" style="--w:58.2%"><span>Code-Capsules</span><i></i><b>$0.776</b></li>
+            <li class="theirs" style="--w:67.5%"><span>Agentless</span><i></i><b>$0.900</b></li>
+          </ul>
+        </div>
+        </div>
+
+        <div class="overlap">
+          <h3 class="fig-title">Where the two differ</h3>
+          <p class="small muted">Each fixed bugs that the other missed. Agentless came out ahead on two projects, requests and xarray, by one bug each.</p>
+          <ul class="key">
+            <li><i class="both"></i><span><b>138</b> fixed by both</span></li>
+            <li><i class="fixed"></i><span><b>34</b> only by Balanced</span></li>
+            <li><i class="theirs"></i><span><b>14</b> only by Agentless</span></li>
+            <li><i></i><span><b>114</b> by neither</span></li>
+          </ul>
+          <div id="overlap" hidden>
+            <p class="map-head" aria-hidden="true"><span>Balanced</span><span>Agentless</span></p>
+            <p class="map-note small muted" aria-hidden="true">On the right: fixed by Balanced, then by Agentless.</p>
+            <div class="map"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="how-h">
+        <h2 id="how-h">How it works</h2>
+        <div class="scroll diagram" tabindex="0" role="region" aria-label="Diagram of the four parts">
+          <svg viewBox="0 54 848 134" role="img" aria-labelledby="cc-fig-title" aria-describedby="cc-fig-desc">
+            <title id="cc-fig-title">How Code-Capsules works</title>
+            <desc id="cc-fig-desc">Menu leads to Solvers, then Repro-verifier, then Governor. The governor ships the fix, hands the task back, or loops back to the solvers with a stronger model.</desc>
+            <defs>
+              <marker id="cc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted, #6b6a64)"></path>
+              </marker>
+              <marker id="cc-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #1f4ec5)"></path>
+              </marker>
+            </defs>
+
+            <!-- Boxes -->
+            <rect class="cc-box cc-box--accent" x="8" y="64" width="128" height="62" rx="6"></rect>
+            <text class="cc-title" x="72" y="90" text-anchor="middle">Menu</text>
+            <text class="cc-sub" x="72" y="106" text-anchor="middle">five settings</text>
+
+            <rect class="cc-box" x="208" y="64" width="128" height="62" rx="6"></rect>
+            <text class="cc-title" x="272" y="90" text-anchor="middle">Solvers</text>
+            <text class="cc-sub" x="272" y="106" text-anchor="middle">write a fix</text>
+
+            <rect class="cc-box" x="408" y="64" width="128" height="62" rx="6"></rect>
+            <text class="cc-title" x="472" y="90" text-anchor="middle">Repro-verifier</text>
+            <text class="cc-sub" x="472" y="106" text-anchor="middle">tests the fix</text>
+
+            <rect class="cc-box" x="608" y="64" width="128" height="62" rx="6"></rect>
+            <text class="cc-title" x="672" y="90" text-anchor="middle">Governor</text>
+            <text class="cc-sub" x="672" y="106" text-anchor="middle">decides what is next</text>
+
+            <!-- Arrows between boxes (gaps widened so labels clear the boxes) -->
+            <line class="cc-line" x1="136" y1="95" x2="206" y2="95" marker-end="url(#cc-arrow)"></line>
+            <text class="cc-lbl" x="172" y="86" text-anchor="middle">selects</text>
+
+            <line class="cc-line" x1="336" y1="95" x2="406" y2="95" marker-end="url(#cc-arrow)"></line>
+            <text class="cc-lbl" x="372" y="86" text-anchor="middle">candidate</text>
+
+            <line class="cc-line" x1="536" y1="95" x2="606" y2="95" marker-end="url(#cc-arrow)"></line>
+            <text class="cc-lbl" x="572" y="86" text-anchor="middle">grade</text>
+
+            <!-- Governor terminal outputs -->
+            <line class="cc-line" x1="736" y1="88" x2="776" y2="74" marker-end="url(#cc-arrow)"></line>
+            <text class="cc-out" x="783" y="77">ship</text>
+
+            <line class="cc-line" x1="736" y1="102" x2="776" y2="116" marker-end="url(#cc-arrow)"></line>
+            <text class="cc-out" x="783" y="119">hand back</text>
+
+            <!-- Escalate: feedback loop back to the solvers, resumed at a stronger tier -->
+            <path class="cc-fb" d="M672,126 L672,180 L272,180 L272,127" marker-end="url(#cc-arrow-accent)"></path>
+            <text class="cc-fb-lbl" x="472" y="173" text-anchor="middle">retry with a stronger model</text>
+          </svg>
+        </div>
+        <ol class="steps">
+          <li><h3>Menu</h3><p>You pick one of the five settings.</p></li>
+          <li><h3>Solvers</h3><p>The agent runs with that setting and writes a candidate fix.</p></li>
+          <li><h3>Repro-verifier</h3><p>A generated script reproduces the bug. A fix that makes it pass is kept.</p></li>
+          <li><h3>Governor</h3><p>It reads that result and the project's existing tests, then ships the fix, hands the task back, or retries with a stronger model.</p></li>
+        </ol>
+      </section>
+
+      <section class="band" aria-labelledby="check-h">
+        <div class="pair">
+          <div>
+            <h2 id="check-h">Reproduce the results</h2>
+            <p>One script recomputes the paper's 12 headline claims from the data in the repository, then opens a page showing the runs behind each. It needs Python and a browser. It does not need Docker, an API key or any model calls.</p>
+          </div>
+          <div>
+            <pre tabindex="0" role="region" aria-label="Commands"><code>git clone https://github.com/aray-17/code-capsules
+cd code-capsules
+bash benchmarks/explore.sh</code></pre>
+          </div>
+        </div>
+        <figure class="clip">
+          <div class="frame">
+            <video src="/projects/code-capsules/evidence-explorer.mp4" poster="/projects/code-capsules/evidence-explorer.webp" width="1760" height="1120" muted loop playsinline controls preload="none" aria-label="Screen recording, no sound. One command rechecks the 12 headline claims from the paper and all 12 pass. The evidence explorer then opens the comparison with Agentless, shows the numbers recomputed, and lists the runs behind them."></video>
+          </div>
+          <figcaption>The paper's 12 headline claims being recomputed, at real speed, then the runs behind the Agentless result.</figcaption>
+        </figure>
+      </section>
+
+      <section class="band" aria-labelledby="failed-h">
+        <h2 id="failed-h">What did not work</h2>
+        <div class="trio">
+          <div>
+            <h3 id="quitting">Quitting early</h3>
+            <p>The agent ran two settings and gave up on a bug when both seemed to fail. Judging by its own tests, it dropped 38 of the first 150 bugs, and it already had a good fix for 28 of them. Checking the project's existing tests first won back 15 of the 28. Running Quality alone still fixed more, at a lower cost per fix.</p>
+            <dl>
+              <div><dt>Quitting early</dt><dd>160 of 300</dd></div>
+              <div><dt>With the project's tests</dt><dd>188 of 300</dd></div>
+              <div><dt>Quality alone</dt><dd>204 of 300</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Suggesting files first</h3>
+            <p>A quick search listed the files most likely to matter before the agent started. With 10 turns on the first 150 bugs, the list helped the cheapest model. The other two did slightly worse with it.</p>
+            <dl>
+              <div><dt>Haiku</dt><dd>17 to 25</dd></div>
+              <div><dt>Sonnet</dt><dd>84 to 80</dd></div>
+              <div><dt>Opus</dt><dd>109 to 106</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Showing a stronger model the failed fix</h3>
+            <p>The stronger model spent its turns checking the old fix, and did worse than when it started fresh. Passing on only the list of files the first attempt had touched made no difference in a small test.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="who-h">
+        <h2 id="who-h">Who it helps</h2>
+        <div class="trio">
+          <div><h3>Developers</h3><p>Pick the cheapest setting that fixes enough, and run only that one. Running a second setting on the same task roughly doubles the cost for little gain.</p></div>
+          <div><h3>Platform teams</h3><p>Run one setting across a batch, then send its failures to a stronger model. The project's existing tests help decide which go first.</p></div>
+          <div><h3>Researchers</h3><p>Reuse the evaluation method, in which the benchmark's verdict only scores a result and never steers a decision.</p></div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="paper-h">
+        <div class="measure">
+          <h2 id="paper-h">The paper</h2>
+          <p style="margin-top:0.75rem"><a href="https://github.com/aray-17/code-capsules/blob/v1.0-arxiv/paper/paper.pdf" target="_blank" rel="noopener noreferrer">The Economics of Coding Agents: Calibrating the Cost-Quality Frontier<span class="visually-hidden"> (opens in new tab)</span></a></p>
+          <p class="muted" style="margin-top:1rem">Code-Capsules extends <a href="/research/agent-capsules/">Agent Capsules</a> from multi-agent research pipelines to single coding sessions. It also runs OpenAI and Google models. On the first 150 bugs, adding a second, critique pass took OpenAI's gpt-5-codex from 46 fixes to about 67. The same step took Sonnet from 84 to 98. Gemini 2.5 Flash was tested only on two sets of short coding tasks, HumanEval and MBPP. The code state cited in the paper is tagged <code>v1.0-arxiv</code>.</p>
+        </div>
+      </section>
+
+      <nav class="band more-projects" aria-labelledby="more-h">
+        <h2 class="fig-title" id="more-h">More projects</h2>
+        <p class="muted"><a href="/projects/ort-web-custom/">Performance Optimizations for ONNX Runtime Web</a><br>Runs small language models in the browser, and writes answers 7 to 15 times faster than the library it is built on.</p>
+        <p><a href="/projects/">All projects <span aria-hidden="true">→</span></a></p>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-foot" data-nosnippet>
+    <p>Get in touch: <a href="mailto:research@anindaray.com">research@anindaray.com</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Aninda Ray</title>
+  <meta name="description" content="Personal projects by Aninda Ray, with source code and results.">
+  <meta name="robots" content="index, follow, noarchive">
+  <link rel="canonical" href="https://anindaray.com/projects/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/projects/projects.css">
+  <script type="module" src="/projects/projects.js"></script>
+  <script type="module" blocking="render" src="/projects/code-capsules/charts.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aninda Ray">
+  <meta property="og:title" content="Projects · Aninda Ray">
+  <meta property="og:description" content="Personal projects by Aninda Ray, with source code and results.">
+  <meta property="og:url" content="https://anindaray.com/projects/">
+  <meta property="og:image" content="https://anindaray.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://anindaray.com/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Projects",
+  "url": "https://anindaray.com/projects/",
+  "author": { "@type": "Person", "name": "Aninda Ray", "sameAs": "https://orcid.org/0009-0007-3029-8265" },
+  "hasPart": [
+    { "@type": "SoftwareSourceCode", "name": "Performance Optimizations for ONNX Runtime Web", "alternateName": "ort-web-custom", "url": "https://anindaray.com/projects/ort-web-custom/", "codeRepository": "https://github.com/aray-17/ort-web-custom" },
+    { "@type": "SoftwareSourceCode", "name": "Code-Capsules", "url": "https://anindaray.com/projects/code-capsules/", "codeRepository": "https://github.com/aray-17/code-capsules" }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav has-back" aria-label="Site" data-nosnippet>
+    <a class="site-name" href="/">Aninda Ray</a>
+    <a class="back" href="/"><span aria-hidden="true">←</span> Home</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/" aria-current="page">Projects</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#patents">Patents</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <header class="wide">
+      <h1>Personal projects</h1>
+      <p class="lead muted measure" style="margin-top:0.75rem">This is where I explore new ideas in AI and put what I'm learning into practice. I build something, measure how well it works, and share the results, including what didn't work.</p>
+      <nav class="project-links" aria-label="Project pages"><a href="/projects/ort-web-custom/">Performance Optimizations for ONNX Runtime Web</a><a href="/projects/code-capsules/">Code-Capsules</a></nav>
+    </header>
+
+    <!-- One .band per project. Copy this block to add the next one. -->
+    <div class="wide">
+      <section class="band project" aria-labelledby="ort-web-custom">
+        <div class="text">
+          <h2 id="ort-web-custom"><a href="/projects/ort-web-custom/">Performance Optimizations for ONNX Runtime Web</a></h2>
+          <p class="lead">Runs small language models in the browser, and writes answers 7 to 15 times faster than the library it is built on.</p>
+          <p class="muted">The model runs on the user's device, so nothing they type leaves it.</p>
+          <p class="muted">To save space, these models store each weight in 4 bits. ONNX Runtime Web, or onnxruntime-web, is Microsoft's library for running models in a web page. It has no code for multiplying by such small weights on a computer's main processor. It expands the whole model to full size again for every token it writes. A token is a word or part of a word. This project, called ort-web-custom on GitHub, adds the missing code, which works on the small weights as they are.</p>
+          <div class="actions">
+            <a class="btn" href="/projects/ort-web-custom/">See how it works<span class="visually-hidden">: Performance Optimizations for ONNX Runtime Web</span></a>
+            <a class="btn quiet" href="https://github.com/aray-17/ort-web-custom" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="clip">
+          <div class="frame">
+            <video src="/projects/ort-web-custom/stock-vs-custom.mp4" poster="/projects/ort-web-custom/stock-vs-custom.webp" width="1760" height="1120" muted loop playsinline controls preload="none" aria-label="Screen recording, no sound. Two copies of the workbench get the same question and write the same four-step answer. ort-web-custom finishes in 5.0 seconds using 1,154 MB of memory. Stock onnxruntime-web finishes in 58.6 seconds using 2,041 MB."></video>
+          </div>
+          <figcaption>The same model answering the same question on a laptop. Real speed until the faster one is done, then fast-forwarded.</figcaption>
+        </figure>
+
+        <dl class="figures">
+          <div>
+            <dt>at writing answers. This is the middle result of nine models, which ranged from 6.8 to 15.3 times</dt>
+            <dd>10.7x <small>faster</small></dd>
+          </div>
+          <div>
+            <dt>in use while running. This is the middle result of the same nine models, which ranged from 37% to 60%</dt>
+            <dd>45% <small>less memory</small></dd>
+          </div>
+          <div>
+            <dt>models gave exactly the same output as onnxruntime outside the browser. The other three matched on at least 97.8% of tokens. <a href="/projects/ort-web-custom/#checked">How they were checked</a></dt>
+            <dd>6 <small>of 9</small></dd>
+          </div>
+        </dl>
+
+        <div class="more">
+          <div>
+            <h3 class="fig-title" id="race-title">Every model writes faster</h3>
+            <p class="small muted">Nine models on the same laptop, with the same files and settings on both sides.</p>
+            <p class="legend" aria-hidden="true"><span><i class="ours"></i>ort-web-custom</span><span><i></i>Stock onnxruntime-web</span></p>
+            <p class="axis-y">Tokens per second</p>
+            <ul class="race" role="list" aria-labelledby="race-title">
+              <li><span>LFM3 1.7B</span><span class="two"><span class="ours"><i style="--w:0.4113"></i><span><span class="visually-hidden">ort-web-custom </span>18.7</span></span><span><i style="--w:0.0268"></i><span><span class="visually-hidden">stock </span>1.2</span></span></span><b>15.3x</b></li>
+              <li><span>Llama 3.2 3B</span><span class="two"><span class="ours"><i style="--w:0.1769"></i><span><span class="visually-hidden">ort-web-custom </span>8.1</span></span><span><i style="--w:0.0121"></i><span><span class="visually-hidden">stock </span>0.6</span></span></span><b>14.6x</b></li>
+              <li><span>Qwen2.5 1.5B</span><span class="two"><span class="ours"><i style="--w:0.3424"></i><span><span class="visually-hidden">ort-web-custom </span>15.6</span></span><span><i style="--w:0.0261"></i><span><span class="visually-hidden">stock </span>1.2</span></span></span><b>13.1x</b></li>
+              <li><span>Llama 3.2 1B</span><span class="two"><span class="ours"><i style="--w:0.4312"></i><span><span class="visually-hidden">ort-web-custom </span>19.7</span></span><span><i style="--w:0.0377"></i><span><span class="visually-hidden">stock </span>1.7</span></span></span><b>11.4x</b></li>
+              <li><span>Qwen3 1.7B</span><span class="two"><span class="ours"><i style="--w:0.2912"></i><span><span class="visually-hidden">ort-web-custom </span>13.3</span></span><span><i style="--w:0.0271"></i><span><span class="visually-hidden">stock </span>1.2</span></span></span><b>10.7x</b></li>
+              <li><span>Aion 2.3B</span><span class="two"><span class="ours"><i style="--w:0.2304"></i><span><span class="visually-hidden">ort-web-custom </span>10.5</span></span><span><i style="--w:0.0217"></i><span><span class="visually-hidden">stock </span>1.0</span></span></span><b>10.6x</b></li>
+              <li><span>Gemma 3 1B</span><span class="two"><span class="ours"><i style="--w:0.4388"></i><span><span class="visually-hidden">ort-web-custom </span>20.0</span></span><span><i style="--w:0.0427"></i><span><span class="visually-hidden">stock </span>1.9</span></span></span><b>10.3x</b></li>
+              <li><span>Qwen3.5 0.8B</span><span class="two"><span class="ours"><i style="--w:0.4208"></i><span><span class="visually-hidden">ort-web-custom </span>19.2</span></span><span><i style="--w:0.0527"></i><span><span class="visually-hidden">stock </span>2.4</span></span></span><b>8.0x</b></li>
+              <li><span>Gemma 3 270M</span><span class="two"><span class="ours"><i style="--w:1.0000"></i><span><span class="visually-hidden">ort-web-custom </span>45.6</span></span><span><i style="--w:0.1466"></i><span><span class="visually-hidden">stock </span>6.7</span></span></span><b>6.8x</b></li>
+            </ul>
+            <p class="axis-x"><a href="/projects/ort-web-custom/#numbers">See the table</a></p>
+          </div>
+          <ul class="findings">
+            <li><h3>Reading the question is no faster</h3><p>Stock onnxruntime-web expands the weights once and uses them for the whole question, so there is little to save. The gain comes when the model writes.</p></li>
+            <li><h3>The usual way to add it was slower</h3><p>onnxruntime has a set place for code like this on other processors. Using it here was about 9% slower and took 295 MB more memory.</p></li>
+            <li><h3>More threads can slow it down</h3><p>On the test laptop, eight threads were about 10% slower than six. It has six fast cores and two slow ones, and every step waits for the last one to finish.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band project" aria-labelledby="code-capsules">
+        <div class="text">
+          <h2 id="code-capsules"><a href="/projects/code-capsules/">Code-Capsules</a></h2>
+          <p class="lead">Five tested settings for AI coding agents, and when to move to a stronger model.</p>
+          <p class="muted">Coding agents waste money in two ways: on bugs their model will never fix, and on extra turns that do not pay off. Code-Capsules measures both. It keeps five settings worth running, and it shows that when a run fails, a stronger model helps far more than another try with the same one.</p>
+          <p class="muted">On SWE-bench Lite, a public set of 300 real bugs, the Balanced setting fixed 20 more than Agentless, a published bug-fixing system, at 13.8% lower cost per fix.</p>
+          <div class="actions">
+            <a class="btn" href="/projects/code-capsules/">See how it works<span class="visually-hidden">: Code-Capsules</span></a>
+            <a class="btn quiet" href="https://github.com/aray-17/code-capsules" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="clip">
+          <div class="frame">
+            <video src="/projects/code-capsules/evidence-explorer.mp4" poster="/projects/code-capsules/evidence-explorer.webp" width="1760" height="1120" muted loop playsinline controls preload="none" aria-label="Screen recording, no sound. One command rechecks the 12 headline claims from the paper and all 12 pass. The evidence explorer then opens the comparison with Agentless, shows the numbers recomputed, and lists the runs behind them."></video>
+          </div>
+          <figcaption>The paper's 12 headline claims being recomputed, at real speed, then the runs behind the Agentless result.</figcaption>
+        </figure>
+
+        <dl class="figures">
+          <div>
+            <dt>SWE-bench Lite bugs fixed by Balanced, against 152 for Agentless. <a href="/projects/code-capsules/#comparison">How they were compared</a></dt>
+            <dd>172 <small>of 300</small></dd>
+          </div>
+          <div>
+            <dt>per fix, against $0.90 for Agentless</dt>
+            <dd>$0.78</dd>
+          </div>
+          <div>
+            <dt>per attempt on the cheapest setting, which fixed 139 of 300</dt>
+            <dd>$0.18</dd>
+          </div>
+        </dl>
+
+        <div class="more">
+          <div>
+            <h3 class="fig-title">Extra turns help the cheapest model most</h3>
+            <p class="small muted">Three Claude models on the first 150 bugs. The 10-turn runs were also told their limit.</p>
+            <div id="turns" hidden>
+              <p class="axis-y">Bugs fixed, out of the first 150</p>
+              <div class="plot"></div>
+              <p class="axis-x">Turn limit. <a href="/projects/code-capsules/#levers-h">See the table</a></p>
+            </div>
+          </div>
+          <ul class="findings">
+            <li><h3>A stronger model beats more turns</h3><p>Limited to 10 turns, Sonnet left 161 of 300 bugs unfixed. New runs of up to 100 turns fixed 69 of those with Sonnet and 124 with Opus.</p></li>
+            <li><h3>A list of likely files can hurt</h3><p>Listing them before a 10-turn run took Haiku from 17 fixes to 25. Sonnet went from 84 to 80, and Opus from 109 to 106.</p></li>
+            <li><h3>Quitting early did not pay</h3><p>Stopping when two settings had both failed fixed 160 of 300 bugs. Running Quality alone fixed 204.</p></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-foot" data-nosnippet>
+    <p>Get in touch: <a href="mailto:research@anindaray.com">research@anindaray.com</a></p>
+  </footer>
+</body>
+</html>

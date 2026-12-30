@@ -1,0 +1,55 @@
+/* Only what Code-Capsules needs. Everything shared is in /projects/projects.css. */
+/* === 300 bugs, one square each === */
+.map { position: relative; margin-top: 1.25rem; }
+.bugmap { list-style: none; padding: 0; font-size: 14px; line-height: 13px; font-variant-numeric: tabular-nums; }
+.bugmap li, .map-head { display: grid; grid-template-columns: 82px minmax(0, 1fr) repeat(var(--counts, 1), 68px); column-gap: 12px; }
+.bugmap li { padding: 4px 0; }
+.bugmap .p { color: var(--text-muted); }
+.bugmap .n { text-align: right; font-weight: 600; white-space: nowrap; }
+.bugmap .n small { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+.cells { display: grid; grid-template-columns: repeat(auto-fill, 13px); gap: 2px; align-content: start; }
+/* Filled: fixed. Outlined: not fixed. Pale with no outline: not run. A small square: fixed by both. A dot: only by Agentless. */
+.cells i, .key i { display: block; width: 13px; height: 13px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--cell-edge); }
+.cells i { transition: background-color .25s; }
+.cells .fixed, .key .fixed { background: var(--series-1); box-shadow: none; }
+.cells .both, .key .both { background: var(--series-rest); box-shadow: none; clip-path: inset(3px round 1px); }
+.cells .theirs, .key .theirs { background: var(--series-2); box-shadow: none; border-radius: 50%; }
+.cells .unseen { background: var(--cell); box-shadow: none; }
+.cells .lit { outline: 2px solid var(--text); outline-offset: 1px; clip-path: none; }
+.levers { margin-top: 1.5rem; }
+.levers .plot + .axis-x { margin-top: 0.5rem; }
+.overlap { margin-top: 3rem; }
+.map-head { --counts: 2; color: var(--text-muted); font-size: 14px; margin: 1rem 0 0.25rem; }
+.map-note { display: none; }
+#overlap .map { margin-top: 0; }
+.map-head span { text-align: right; }
+.map-head span:first-child { grid-column: 3; }
+.key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-top: 1.25rem; font-size: 15px; }
+.key li { display: flex; align-items: center; gap: 8px; }
+.key b { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .cells i { transition: none; } }
+
+.readout { margin-top: 1.25rem; min-height: 9.25rem; }
+.readout p { margin-top: 0.75rem; color: var(--text-muted); }
+.readout p strong { color: var(--text); }
+.readout dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.readout dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.readout dd { font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.readout dt { font-size: 14px; line-height: 1.4; color: var(--text-muted); }
+
+@media (max-width: 480px) {
+  .bugmap { line-height: 11px; }
+  .bugmap li { grid-template-columns: 78px minmax(0, 1fr) 68px; column-gap: 8px; }
+  .cells { grid-template-columns: repeat(auto-fill, 11px); }
+  .cells i { width: 11px; height: 11px; }
+  #overlap .bugmap li { grid-template-columns: 78px minmax(0, 1fr) 24px 24px; }
+  .map-head { display: none; }
+  .map-note { display: block; margin: 1rem 0 0.5rem; }
+}
+@media (forced-colors: active) {
+  .cells i, .key i { background: Canvas; border: 1px solid GrayText; forced-color-adjust: none; }
+  .cells .fixed, .key .fixed { background: Highlight; }
+  .cells .both, .key .both { background: GrayText; }
+  .cells .theirs, .key .theirs { background: CanvasText; }
+  .cells .unseen { border-style: dotted; }
+}

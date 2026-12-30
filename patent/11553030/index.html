@@ -37,9 +37,6 @@
     a { color: var(--accent); }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 1px; }
     .page-frame { max-width: 56ch; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-    .back-link { font-size: 13px; color: var(--text-muted); margin: 0 0 2rem; }
-    .back-link a { color: var(--text-muted); text-decoration: none; }
-    .back-link a:hover { color: var(--accent); }
     .doc-header h1 { font-family: var(--serif); font-size: 22px; font-weight: 400; line-height: 1.3; letter-spacing: -0.005em; margin: 0 0 1rem; }
     .doc-meta { font: 400 11px/1.5 var(--mono); color: var(--text-faint); margin: 0 0 2rem; display: flex; flex-wrap: wrap; gap: 4px 18px; }
     .doc-meta div { display: inline; }
@@ -78,78 +75,88 @@
     /* === Forced colors (Windows High Contrast Mode) === */
     @media (forced-colors: active) {
       body { background: Canvas; color: CanvasText; }
-      .entry-meta, .doc-meta, .doc-meta dt, .doc-meta dd { color: CanvasText; forced-color-adjust: none; }
-      a, .preview-link, .open-link { color: LinkText; }
+      .doc-meta, .doc-meta dt, .doc-meta dd { color: CanvasText; forced-color-adjust: none; }
+      a { color: LinkText; }
       .doc-tldr { background: Canvas; color: CanvasText; border-left-color: Highlight; }
-      .doc-stats li { border-color: CanvasText; }
-      .stat-num { color: Highlight; }
       .open-canonical { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
-      #doc-modal { border-left: 1px solid CanvasText; background: Canvas; }
-      .modal-progress { background: Highlight; }
       .doc-figure img { forced-color-adjust: none; }
     }
 
-    .doc-value { margin: 1.25rem 0 1.5rem; }
-    .doc-value-label {
-      font: 400 11px/1.4 var(--mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-faint);
-      margin: 0 0 0.5rem;
-    }
-    .doc-value ul {
-      list-style: none;
-      padding: 0 0 0 1rem;
-      margin: 0;
-      border-left: 2px solid var(--rule);
-    }
-    .doc-value li {
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      margin: 0 0 0.5rem;
-    }
-    .doc-value li:last-child { margin-bottom: 0; }
-    .doc-value li strong {
-      color: var(--text);
-      font-weight: 500;
-    }
+    .doc-covers { margin: 1.5rem 0; }
+    .doc-covers h2 { font: 400 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); margin: 0 0 0.5rem; }
+    .doc-covers p { font-size: 14px; line-height: 1.65; margin: 0; }
 
     /* === Larger viewports === */
     @media (min-width: 1280px) {
-      .page { max-width: 1180px; }
-      #doc-modal { width: min(1080px, 65vw); }
       .page-frame { max-width: 64ch; }
-      .modal-content { max-width: 64ch; }
       .doc-figure img { max-width: 760px; }
-      .modal-scroll { padding: var(--space-6) var(--space-6); }
-          }
+    }
     @media (min-width: 1600px) {
-      .page { max-width: 1280px; }
-      #doc-modal { width: min(1200px, 60vw); }
-      .hero h1 { font-size: 30px; }
       .page-frame { max-width: 68ch; }
-      .modal-content { max-width: 72ch; }
       .doc-figure img { max-width: 920px; }
-          }
+    }
+    .skip-link { position: absolute; top: -40px; left: 1rem; background: var(--bg); color: var(--text); padding: 0.5rem 1rem; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; z-index: 10; }
+    .skip-link:focus { top: 0.75rem; }
+
+    /* === Site menu === */
+    html { scroll-padding-top: 5rem; }
+    .site-nav { --frame: 1080px; position: sticky; top: -10px; z-index: 5; margin-bottom: -13px; padding: 1.5rem max(1.5rem, calc((100% - var(--frame)) / 2 + 1.5rem)) 12px; border-bottom: 1px solid var(--rule); background: var(--bg); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.5rem; }
+    /* The line under the menu appears once the page moves beneath it. */
+    @supports (animation-timeline: scroll()) { .site-nav { animation: nav-line linear both; animation-timeline: scroll(); animation-range: 0 40px; } }
+    @keyframes nav-line { from { border-color: transparent; } }
+    .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; }
+    .site-nav a { display: inline-block; padding: 4px 0; font-size: 14px; color: var(--text-muted); text-decoration: none; }
+    .site-nav .site-name { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); }
+    .site-nav a:hover { color: var(--accent); }
+    .site-nav li a[aria-current] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    @media (max-width: 720px) { .site-nav { top: -4px; padding: 1rem 1rem 12px; } }
+    @media (max-width: 430px) { .site-nav { top: -46px; padding-bottom: 8px; margin-bottom: -9px; } .site-nav ul { flex-basis: 100%; } }
+    .site-nav .back { margin-right: auto; padding-left: 1rem; border-left: 1px solid var(--text-muted); }
+    /* Phones: the name and the back link share the first row, and both rows stay pinned. */
+    @media (max-width: 560px) {
+      .site-nav.has-back { top: -16px; padding: 1rem 1rem 8px; margin-bottom: -9px; }
+      .site-nav.has-back .site-name { line-height: 1.2; }
+      .site-nav.has-back .back { margin: 0 0 0 auto; padding-left: 0; border: 0; }
+      .site-nav.has-back ul { flex-basis: 100%; }
+    }
+    @media (max-height: 480px) { .site-nav { position: static; } html { scroll-padding-top: 0; } }
+    @media (min-width: 1280px) { .site-nav { --frame: 1180px; } }
+    @media (min-width: 1600px) { .site-nav { --frame: 1280px; } }
+    @media (forced-colors: active) { .site-nav a { color: LinkText; } }
+
+    /* === Footer === */
+    .site-foot { --frame: 1080px; padding: 1.25rem max(1.5rem, calc((100% - var(--frame)) / 2 + 1.5rem)) 2rem; border-top: 1px solid var(--rule); font-size: 14px; color: var(--text-muted); }
+    .site-foot p { margin: 0; }
+    .site-foot a { display: inline-block; padding: 4px 0; }
+    @media (max-width: 720px) { .site-foot { padding: 1rem 1rem 1.5rem; } }
+    @media (min-width: 1280px) { .site-foot { --frame: 1180px; } }
+    @media (min-width: 1600px) { .site-foot { --frame: 1280px; } }
+    @media (forced-colors: active) { .site-foot a { color: LinkText; } }
     @media print {
       body { background: #fff; color: #000; }
-      .back-link, .doc-actions, .modal-progress, .modal-close { display: none; }
+      .site-nav, .skip-link, .doc-actions { display: none; }
       .doc-tldr { background: none; border-left: 2px solid #888; color: #000; padding-left: 0.5rem; }
       .doc-figure img { filter: none !important; max-width: 100%; }
-      .doc-stats li { border-color: #ccc; }
-      .stat-num { color: #000; }
-      .doc-value-label, .doc-meta dt, .doc-meta dd { color: #333; }
-      .doc-value ul { border-left-color: #888; }
+      .doc-covers h2, .doc-meta dt, .doc-meta dd { color: #333; }
       a { color: #000; text-decoration: underline; }
       a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav has-back" aria-label="Site" data-nosnippet>
+    <a class="site-name" href="/">Aninda Ray</a>
+    <a class="back" href="/#patents"><span aria-hidden="true">←</span> All patents</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#patents" aria-current="true">Patents</a></li>
+    </ul>
+  </nav>
   <div class="page-frame">
-    <p class="back-link"><a href="/"><span aria-hidden="true">←</span> Aninda Ray</a></p>
-    <main>
+    <main id="main">
       <article class="doc">
         <header class="doc-header">
           <h1>Service worker configured to serve multiple single page applications</h1>
@@ -163,19 +170,16 @@
           </dl>
         </header>
         <div class="doc-body">
-          <p class="doc-tldr">A single service worker that handles offline, caching, and routing for multiple single-page apps on the same website, instead of each app registering its own.</p>
-          <p>Instead of binding to a single app, the service worker is bound to the root of the website. A router and routing table inside the worker decide which app each incoming URL belongs to and dispatch it to that app's controller.</p>
-          <p>Multiple single-page apps living on the same site share one offline / caching / routing layer, instead of each registering and maintaining its own service worker.</p>
+          <p class="doc-tldr">One service worker handles offline use, caching and routing for several single-page apps on the same website, so each app does not register its own.</p>
+          <p>The service worker is registered at the root of the website. A router and a routing table inside it decide which app each web address belongs to and pass the request to that app's controller.</p>
+          <p>All the single-page apps on the site share one layer for offline use, caching and routing.</p>
           <figure class="doc-figure">
-            <img loading="lazy" decoding="async" src="/patent/11553030/figures/fig-1.png" alt="Figure 1 from US 11,553,030: Service worker configured to serve multiple single page applications">
-</figure>
+            <img loading="lazy" decoding="async" width="2910" height="1888" src="/patent/11553030/figures/fig-1.png" alt="Figure 1 from US 11,553,030: Service worker configured to serve multiple single page applications">
+          </figure>
         </div>
-        <section class="doc-value" aria-label="In practice">
-          <h2 class="doc-value-label">In practice</h2>
-          <ul>
-            <li><strong>For end users on a multi-app site:</strong> consistent offline, caching, and routing behavior across every app on the same origin.</li>
-            <li><strong>For platform engineers:</strong> register the service worker once at the origin root and dispatch URLs to the right app via a routing table, instead of each app shipping its own service worker.</li>
-          </ul>
+        <section class="doc-covers" aria-labelledby="covers">
+          <h2 id="covers">What the first claim covers</h2>
+          <p>One service worker serves several single-page apps, each with its own controller. The worker looks up the web address of each request in a routing table, finds the app it belongs to, and has that app's controller handle it.</p>
         </section>
         <div class="doc-actions">
           <a class="open-canonical" href="https://patents.google.com/patent/US11553030" target="_blank" rel="noopener noreferrer">Open on Google Patents <span class="arrow" aria-hidden="true">↗</span></a>
@@ -183,5 +187,9 @@
       </article>
     </main>
   </div>
+
+  <footer class="site-foot" data-nosnippet>
+    <p>Get in touch: <a href="mailto:research@anindaray.com">research@anindaray.com</a></p>
+  </footer>
 </body>
 </html>

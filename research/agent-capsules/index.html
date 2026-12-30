@@ -4,155 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agent Capsules · Aninda Ray</title>
-  <meta name="description" content="A research paper on quality-gated granularity control for multi-agent LLM pipelines.">
+  <meta name="description" content="A research paper on running multi-agent LLM pipelines in fewer model calls while checking quality. Paper, code and results.">
   <meta name="robots" content="index, follow, noarchive">
   <link rel="canonical" href="https://anindaray.com/research/agent-capsules/">
   <meta name="color-scheme" content="light dark">
-  <style>
-    :root {
-      --bg: #fdfcfa;
-      --text: #1c1c1a;
-      --text-muted: #6b6a64;
-      --text-faint: #5d5b54;
-      --rule: rgba(28, 28, 26, 0.10);
-      --accent: #1f4ec5;
-      --focus: #d35400;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-      --serif: "Iowan Old Style", "Charter", Georgia, Cambria, serif;
-      --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #14140f;
-        --text: #ebe9e2;
-        --text-muted: #908d83;
-        --text-faint: #c0bdb1;
-        --rule: rgba(235, 233, 226, 0.12);
-        --accent: #7da9ff;
-        --focus: #ffb44f;
-      }
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 400 14px/1.5 var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); }
-    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 1px; }
-    .page-frame { max-width: 56ch; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-    .back-link { font-size: 13px; color: var(--text-muted); margin: 0 0 2rem; }
-    .back-link a { color: var(--text-muted); text-decoration: none; }
-    .back-link a:hover { color: var(--accent); }
-
-    /* === Increased contrast (user-requested) === */
-    @media (prefers-contrast: more) {
-      :root {
-        --text-faint: #4a4942;
-        --text-muted: #2d2c28;
-        --rule: rgba(28, 28, 26, 0.32);
-      }
-    }
-    @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-      :root {
-        --text-faint: #d4d0c5;
-        --text-muted: #ebe7dc;
-        --rule: rgba(235, 233, 226, 0.32);
-      }
-    }
-    /* === Forced colors (Windows High Contrast Mode) === */
-    @media (forced-colors: active) {
-      body { background: Canvas; color: CanvasText; }
-      .entry-meta, .doc-meta, .doc-meta dt, .doc-meta dd { color: CanvasText; forced-color-adjust: none; }
-      a, .preview-link, .open-link { color: LinkText; }
-      .doc-tldr { background: Canvas; color: CanvasText; border-left-color: Highlight; }
-      .doc-stats li { border-color: CanvasText; }
-      .stat-num { color: Highlight; }
-      .open-canonical { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
-      #doc-modal { border-left: 1px solid CanvasText; background: Canvas; }
-      .modal-progress { background: Highlight; }
-      .doc-figure img { forced-color-adjust: none; }
-    }
-
-    .doc-value { margin: 1.25rem 0 1.5rem; }
-    .doc-value-label {
-      font: 400 11px/1.4 var(--mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-faint);
-      margin: 0 0 0.5rem;
-    }
-    .doc-value ul {
-      list-style: none;
-      padding: 0 0 0 1rem;
-      margin: 0;
-      border-left: 2px solid var(--rule);
-    }
-    .doc-value li {
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      margin: 0 0 0.5rem;
-    }
-    .doc-value li:last-child { margin-bottom: 0; }
-    .doc-value li strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    /* === Larger viewports === */
-    @media (min-width: 1280px) {
-      .page { max-width: 1180px; }
-      #doc-modal { width: min(1080px, 65vw); }
-      .page-frame { max-width: 64ch; }
-      .modal-content { max-width: 64ch; }
-      .doc-figure img { max-width: 760px; }
-      .modal-scroll { padding: var(--space-6) var(--space-6); }
-          }
-    @media (min-width: 1600px) {
-      .page { max-width: 1280px; }
-      #doc-modal { width: min(1200px, 60vw); }
-      .hero h1 { font-size: 30px; }
-      .page-frame { max-width: 68ch; }
-      .modal-content { max-width: 72ch; }
-      .doc-figure img { max-width: 920px; }
-          }
-    .open-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      background: none;
-      color: var(--text);
-      text-decoration: none;
-      border: 1px solid var(--text-muted);
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 500;
-      transition: border-color 120ms ease, color 120ms ease;
-    }
-    .open-secondary:hover { color: var(--accent); border-color: var(--accent); }
-    .open-secondary:hover .arrow { transform: translate(2px, -2px); }
-    .open-secondary .arrow { display: inline-block; transition: transform 160ms ease; }
-    @media (prefers-reduced-motion: reduce) { .open-secondary, .open-secondary .arrow { transition: none; } }
-    @media print {
-      body { background: #fff; color: #000; }
-      .back-link, .doc-actions, .modal-progress, .modal-close { display: none; }
-      .doc-tldr { background: none; border-left: 2px solid #888; color: #000; padding-left: 0.5rem; }
-      .doc-figure img { filter: none !important; max-width: 100%; }
-      .doc-stats li { border-color: #ccc; }
-      .stat-num { color: #000; }
-      .doc-value-label, .doc-meta dt, .doc-meta dd { color: #333; }
-      .doc-value ul { border-left-color: #888; }
-      a { color: #000; text-decoration: underline; }
-      a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/projects/projects.css">
+  <link rel="stylesheet" href="/research/agent-capsules/agent-capsules.css">
+  <script type="module" blocking="render" src="/research/agent-capsules/charts.js"></script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="Agent Capsules: Quality-Gated Granularity Control for Multi-Agent LLM Pipelines">
-  <meta property="og:description" content="A research paper on quality-gated granularity control for multi-agent LLM pipelines.">
+  <meta property="og:description" content="Merging AI agents into fewer model calls, with a check on quality. Paper, code and results.">
   <meta property="og:url" content="https://anindaray.com/research/agent-capsules/">
   <meta property="og:image" content="https://anindaray.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -175,182 +37,264 @@
   </script>
 </head>
 <body>
-  <div class="page-frame">
-    <p class="back-link"><a href="/"><span aria-hidden="true">←</span> Aninda Ray</a></p>
-    <main>
-      <article class="doc">
-        <header class="doc-header">
-          <h1>Agent Capsules: Quality-Gated Granularity Control for Multi-Agent LLM Pipelines</h1>
-          <dl class="doc-meta">
-            <div><dt>Author</dt><dd>Aninda Ray</dd></div>
-            <div><dt>Identifier</dt><dd>arXiv:2605.00410v1</dd></div>
-            <div><dt>Categories</dt><dd>cs.CL, cs.AI</dd></div>
-            <div><dt>Submitted</dt><dd>May 2026</dd></div>
-          </dl>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav has-back" aria-label="Site" data-nosnippet>
+    <a class="site-name" href="/">Aninda Ray</a>
+    <a class="back" href="/"><span aria-hidden="true">←</span> Home</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/#research" aria-current="true">Research</a></li>
+      <li><a href="/#patents">Patents</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <div class="wide">
+      <div class="opening">
+        <header>
+          <h1>Agent Capsules</h1>
+          <p class="lead">Runs a team of AI agents in fewer model calls, and checks that the answers stay as good.</p>
+          <p class="muted">A pipeline of AI agents usually makes one model call per agent. Merging several agents into one call saves tokens, but the merged call can lose its tools or cut its answers short. Agent Capsules decides which agents to merge, scores the output, and moves back toward separate calls when quality drops.</p>
+          <div class="actions">
+            <a class="btn" href="https://arxiv.org/abs/2605.00410" target="_blank" rel="noopener noreferrer">Read on arXiv<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn quiet" href="https://github.com/aray-17/agent-capsules" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="small muted basis">Quality is a score from 0 to 1, given by a second model acting as judge. In the comparisons with LangGraph and DSPy the judge was Claude Opus 4.6. It cannot reliably tell apart scores closer than 0.030.</p>
         </header>
 
-        <div class="doc-body">
-          <p class="doc-tldr">A 14-agent pipeline runs at roughly half the input tokens with quality intact. The trick is knowing when to step <em>back</em> from compound execution toward per-agent dispatch instead of rewriting merged prompts.</p>
-
-          <p>Multi-agent LLM pipelines normally issue one call per agent. Compound execution merges agents into fewer calls to save tokens, but naive merging silently degrades quality through tool loss and prompt compression.</p>
-
-          <p>Agent Capsules treats execution as an optimization problem with empirical quality constraints. The runtime instruments coordination overhead per group, scores composition opportunity, picks among three execution modes (standard compound, two-phase compound, or sequential per-agent), and gates every mode switch on rolling-mean output quality. A controlled negative result confirms that injecting more context into a merged call worsens compression rather than relieving it, so the escalation ladder recovers quality by moving toward per-agent dispatch instead of rewriting merged prompts.</p>
-
-          <figure class="doc-figure">
-            <img loading="lazy" decoding="async" src="/research/agent-capsules/figures/fig_architecture.png" alt="Agent Capsules runtime: per-request data flow through compiler, executor, adapter, and provider; cross-request control loop from telemetry to evaluator to controller, feeding mode overrides back to the executor.">
-</figure>
-
-          <ul class="doc-stats" aria-label="Headline results">
-            <li>
-              <span class="stat-num">51%</span>
-              <span class="stat-label">fewer fine-mode input tokens vs. hand-crafted 14-agent LangGraph, at <span class="nowrap">+0.020</span> quality</span>
-            </li>
-            <li>
-              <span class="stat-num">68%</span>
-              <span class="stat-label">fewer tokens than MIPROv2 on a 5-agent DSPy pipeline, at <span class="nowrap">+0.052</span> quality</span>
-            </li>
-            <li>
-              <span class="stat-num">0</span>
-              <span class="stat-label">per-pipeline engineering or training data required</span>
-            </li>
-          </ul>
-
-          <p>Even before compound mode fires, the runtime matches both hand-tuned and compile-time baselines through automatic policy resolution, cache-aligned prompts, and topology-aware context injection, with no per-model configuration.</p>
-        </div>
-
-        <section class="doc-value" aria-label="In practice">
-          <h2 class="doc-value-label">In practice</h2>
-          <ul>
-            <li><strong>For developers building multi-agent LLM pipelines:</strong> a drop-in replacement for hand-tuned orchestration. Write the pipeline once in a compact DSL; the runtime delivers improved quality and explicit control over the cost-versus-quality tradeoff.</li>
-            <li><strong>For cloud providers and platform teams:</strong> cost optimizations they can trust. Per-tenant quality floors gate every mode switch, so capacity freed from naive compound execution never dips below an agreed-on quality bar.</li>
-            <li><strong>For research:</strong> an empirical demonstration that escalating <em>down</em> to per-agent dispatch beats engineering merged-call prompts when output quality drops.</li>
-          </ul>
+        <section aria-labelledby="merge-h">
+          <h2 class="fig-title" id="merge-h">14 calls cut to 6: 23% faster, same quality</h2>
+          <p class="small muted">One 14-agent pipeline, run both ways. It gathers facts about a company and writes a brief on it. Claude Haiku 4.5, average of 15 runs each.</p>
+          <div class="stack">
+            <h3>Time per run</h3>
+            <ul>
+              <li class="before" style="--w:100.0%"><span>14 calls</span><b>38.7 s</b><i></i></li>
+              <li class="after" style="--w:77.2%"><span>6 calls</span><b>29.9 s</b><i></i></li>
+            </ul>
+            <h3>Output tokens</h3>
+            <ul>
+              <li class="before" style="--w:100.0%"><span>14 calls</span><b>6,138</b><i></i></li>
+              <li class="after" style="--w:77.4%"><span>6 calls</span><b>4,751</b><i></i></li>
+            </ul>
+            <h3>Quality score</h3>
+            <ul>
+              <li class="before" style="--w:82.7%"><span>14 calls</span><b>0.827</b><i></i></li>
+              <li class="after" style="--w:81.5%"><span>6 calls</span><b>0.815</b><i></i></li>
+            </ul>
+          </div>
+          <p class="small muted note">The judge cannot tell these two scores apart. None of the merged agents used tools, which is the easy case for merging.</p>
         </section>
-        <div class="doc-actions">
-          <a class="open-canonical" href="https://arxiv.org/abs/2605.00410" target="_blank" rel="noopener noreferrer">Open on arXiv <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="open-secondary" href="https://github.com/aray-17/agent-capsules" target="_blank" rel="noopener noreferrer">View code on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+
+      <section class="band" aria-labelledby="how-h">
+        <h2 id="how-h">How it works</h2>
+        <p class="measure how">You describe the agents and put them in groups. Each group starts with separate calls, and Agent Capsules scores it on how much of its output is coordination, how many agents it has, how often they call tools and how long the chain between them is. A high score means the group is worth merging.</p>
+        <div class="scroll diagram" tabindex="0" role="region" aria-label="Diagram of the four ways to run a group">
+          <svg viewBox="0 54 848 134" role="img" aria-labelledby="ac-fig-title" aria-describedby="ac-fig-desc">
+            <title id="ac-fig-title">The four ways to run a group of agents</title>
+            <desc id="ac-fig-desc">A group starts with separate calls. A high score moves it to one merged call. If quality is too low it moves to two-phase, then to sequential. If quality stays below the floor, it goes back to separate calls.</desc>
+            <defs>
+              <marker id="ac-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted, #6b6a64)"></path></marker>
+              <marker id="ac-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #1f4ec5)"></path></marker>
+            </defs>
+            <rect class="cc-box cc-box--accent" x="8" y="64" width="136" height="62" rx="6"></rect><text class="cc-title" x="76" y="90" text-anchor="middle">Separate calls</text><text class="cc-sub" x="76" y="106" text-anchor="middle">one per agent</text>
+            <rect class="cc-box" x="240" y="64" width="136" height="62" rx="6"></rect><text class="cc-title" x="308" y="90" text-anchor="middle">Merged</text><text class="cc-sub" x="308" y="106" text-anchor="middle">one shared call</text>
+            <rect class="cc-box" x="472" y="64" width="136" height="62" rx="6"></rect><text class="cc-title" x="540" y="90" text-anchor="middle">Two-phase</text><text class="cc-sub" x="540" y="106" text-anchor="middle">tools, then one call</text>
+            <rect class="cc-box" x="704" y="64" width="136" height="62" rx="6"></rect><text class="cc-title" x="772" y="90" text-anchor="middle">Sequential</text><text class="cc-sub" x="772" y="106" text-anchor="middle">one agent at a time</text>
+            <line class="cc-line" x1="144" y1="95" x2="238" y2="95" marker-end="url(#ac-arrow)"></line><text class="cc-lbl" x="190" y="86" text-anchor="middle">high score</text>
+            <line class="cc-line" x1="376" y1="95" x2="470" y2="95" marker-end="url(#ac-arrow)"></line><text class="cc-lbl" x="422" y="86" text-anchor="middle">low quality</text>
+            <line class="cc-line" x1="608" y1="95" x2="702" y2="95" marker-end="url(#ac-arrow)"></line><text class="cc-lbl" x="654" y="86" text-anchor="middle">low quality</text>
+            <path class="cc-fb" d="M772,126 L772,180 L76,180 L76,127" marker-end="url(#ac-arrow-accent)"></path><text class="cc-fb-lbl" x="424" y="173" text-anchor="middle">still below the quality floor</text>
+          </svg>
         </div>
-      </article>
-    </main>
-  </div>
-  <style>
-    .doc-header h1 {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 400;
-      line-height: 1.3;
-      letter-spacing: -0.005em;
-      margin: 0 0 1rem;
-    }
-    .doc-meta {
-      font: 400 11px/1.5 var(--mono);
-      color: var(--text-faint);
-      margin: 0 0 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 18px;
-    }
-    .doc-meta div { display: inline; }
-    .doc-meta dt {
-      display: inline;
-      margin-right: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .doc-meta dd { display: inline; margin: 0; color: var(--text-muted); }
-    .doc-body p { font-size: 14px; line-height: 1.65; margin: 0 0 1rem; }
-    .doc-figure { margin: 1.25rem 0 1.5rem; }
-    .doc-figure img {
-      display: block;
-      width: 100%;
-      max-width: 600px;
-      height: auto;
-      margin: 0 auto;
-      border-radius: 4px;
-    }
-    @media (prefers-color-scheme: dark) {
-      .doc-figure img { filter: invert(0.92) hue-rotate(180deg); }
-    }
-    .doc-tldr {
-      font-family: var(--serif);
-      font-size: 17px !important;
-      line-height: 1.45 !important;
-      color: var(--text);
-      padding: 0.75rem 1rem;
-      border-left: 2px solid var(--accent);
-      background: color-mix(in srgb, var(--accent) 4%, transparent);
-      border-radius: 0 4px 4px 0;
-      margin-bottom: 1.5rem !important;
-    }
-    .doc-tldr em { font-style: italic; }
-    .doc-stats {
-      list-style: none;
-      padding: 0;
-      margin: 1.25rem 0 1.5rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-    }
-    .doc-stats li {
-      padding: 12px 14px;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .stat-num {
-      font-family: var(--serif);
-      font-size: 24px;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -0.01em;
-      color: var(--accent);
-    }
-    .stat-label {
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: var(--text-muted);
-    }
-    .nowrap { white-space: nowrap; }
-    .doc-related {
-      font-size: 12.5px !important;
-      color: var(--text-muted);
-      padding-top: 0.75rem;
-      margin-top: 0.5rem !important;
-      border-top: 1px dashed var(--rule);
-    }
-    .doc-related a { color: var(--text-muted); text-decoration-color: var(--rule); }
-    .doc-related a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-    .doc-actions {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .open-canonical {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 500;
-      transition: transform 120ms ease, filter 120ms ease;
-    }
-    .open-canonical:hover { filter: brightness(1.08); }
-    .open-canonical:hover .arrow { transform: translate(2px, -2px); }
-    .open-canonical .arrow { display: inline-block; transition: transform 160ms ease; }
-    @media (prefers-color-scheme: dark) { .open-canonical { color: var(--bg); } }
-    @media (prefers-reduced-motion: reduce) {
-      .open-canonical, .open-canonical .arrow { transition: none; }
-    }
-  </style>
+        <ol class="steps">
+          <li><h3>Separate calls</h3><p>Where every group starts. Each agent gets its own model call.</p></li>
+          <li><h3>Merged</h3><p>One call carries every agent's instructions. It saves tokens, but agents can lose access to their tools.</p></li>
+          <li><h3>Two-phase</h3><p>Agents that use tools run first. Their results then go into one merged call.</p></li>
+          <li><h3>Sequential</h3><p>One call per agent again, each given what the agents before it wrote.</p></li>
+        </ol>
+        <figure class="arch">
+          <img loading="lazy" decoding="async" width="1658" height="776" src="/research/agent-capsules/figures/fig_architecture.png" alt="Architecture diagram from the paper. The developer's pipeline goes to a compiler, an executor, an adapter and a model provider. Responses feed telemetry, an evaluator and a controller, which changes how the executor runs the next request.">
+          <figcaption class="small muted">The whole system, from the paper. The top row runs a request. The bottom row scores the result and changes how the next one runs.</figcaption>
+        </figure>
+      </section>
+
+      <section class="band" aria-labelledby="lg-h">
+        <div class="pair">
+          <div>
+            <h2 id="lg-h">Compared with LangGraph</h2>
+            <p>The same pipeline, tuned by hand in LangGraph, scored about the same. LangGraph needed two versions of the pipeline, one for each number of calls. Agent Capsules ran both from one.</p>
+            <p>LangGraph was faster, by about 5 seconds a run.</p>
+            <p class="small muted">The paper also compares input tokens. They are left out here because Agent Capsules' count excludes text written to the prompt cache, and LangGraph sends that text uncached, so its count includes it.</p>
+          </div>
+          <div>
+            <h3 class="fig-title">Quality of every run</h3>
+            <p class="small muted">Each dot is one run. The line is the average.</p>
+            <div id="runs" hidden><div class="plot"></div></div>
+          </div>
+        </div>
+        <details class="numbers" open>
+          <summary>The LangGraph comparison as a table</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="The LangGraph comparison">
+            <table class="nums">
+              <thead><tr><th scope="col">System</th><th scope="col">Calls</th><th scope="col">Quality</th><th scope="col">Lowest to highest</th><th scope="col">Output tokens</th><th scope="col">Time per run</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Agent Capsules</th><td>14, one per agent</td><td>0.827</td><td>0.77 to 0.88</td><td>6,138</td><td>38.7 s</td></tr>
+                <tr><th scope="row">LangGraph</th><td>14, one per agent</td><td>0.807</td><td>0.75 to 0.88</td><td>6,897</td><td>33.4 s</td></tr>
+                <tr><th scope="row">Agent Capsules</th><td>6, merged</td><td>0.815</td><td>0.74 to 0.87</td><td>4,751</td><td>29.9 s</td></tr>
+                <tr><th scope="row">LangGraph</th><td>6, merged</td><td>0.798</td><td>0.67 to 0.90</td><td>4,018</td><td>24.4 s</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="band" aria-labelledby="dspy-h">
+        <div class="pair">
+          <div>
+            <h2 id="dspy-h">Compared with DSPy</h2>
+            <p>Run in sequential mode, Agent Capsules scored about the same as DSPy. It scored higher than DSPy tuned with MIPROv2 on 5 of the 7 companies.</p>
+            <p>The mode made more difference than the framework. Choosing the mode by itself, Agent Capsules scored 0.680, and with separate calls 0.633. Both are below DSPy.</p>
+            <p class="small muted">A 5-agent due diligence pipeline on Claude Sonnet 4.6. Sequential mode was also slower than DSPy, at 485 seconds a company against 326.</p>
+          </div>
+          <div>
+            <h3 class="fig-title">Quality for each company</h3>
+            <p class="small muted">Each dot is one of 7 companies. The line is the average.</p>
+            <div id="dspy" hidden><div class="plot"></div></div>
+          </div>
+        </div>
+        <details class="numbers" open>
+          <summary>The DSPy comparison as a table</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="The DSPy comparison">
+            <table class="nums wide-first">
+              <thead><tr><th scope="col">System</th><th scope="col">Acme Fintech Inc.</th><th scope="col">Beta Robotics</th><th scope="col">Citadel Bio</th><th scope="col">Delta Logistics</th><th scope="col">Epoch Semiconductors</th><th scope="col">Forge Analytics</th><th scope="col">Gnosis Health</th><th scope="col">Average</th><th scope="col">Time</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Agent Capsules, sequential</th><td>0.823</td><td>0.817</td><td>0.773</td><td>0.640</td><td>0.730</td><td>0.883</td><td>0.663</td><td>0.761</td><td>485 s</td></tr>
+                <tr><th scope="row">DSPy</th><td>0.707</td><td>0.797</td><td>0.773</td><td>0.807</td><td>0.740</td><td>0.833</td><td>0.583</td><td>0.749</td><td>326 s</td></tr>
+                <tr><th scope="row">DSPy tuned with MIPROv2</th><td>0.730</td><td>0.630</td><td>0.640</td><td>0.750</td><td>0.663</td><td>0.850</td><td>0.697</td><td>0.709</td><td>535 s</td></tr>
+                <tr><th scope="row">Agent Capsules, automatic</th><td>0.750</td><td>0.697</td><td>0.630</td><td>0.630</td><td>0.650</td><td>0.650</td><td>0.750</td><td>0.680</td><td>325 s</td></tr>
+                <tr><th scope="row">Agent Capsules, separate calls</th><td>0.697</td><td>0.690</td><td>0.663</td><td>0.607</td><td>0.597</td><td>0.597</td><td>0.583</td><td>0.633</td><td>274 s</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="band" aria-labelledby="gate-h">
+        <h2 id="gate-h">The quality check</h2>
+        <div class="pair levers">
+          <div>
+            <h3 class="fig-title">Which merges passed</h3>
+            <p class="small muted">Quality of each merged group, on a pipeline with research, analysis and synthesis steps. The floor is 0.75. Of 21 merges, 10 passed, and the rest go back to separate calls.</p>
+            <div class="scroll" tabindex="0" role="region" aria-label="Quality of each merged group">
+              <table class="heat">
+                <thead><tr><th scope="col">Model</th><th scope="col">Mode</th><th scope="col">Research</th><th scope="col">Analysis</th><th scope="col">Synthesis</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">Claude Sonnet</th><td>Sequential</td><td class="pass">0.833 <span aria-hidden="true">✓</span><span class="visually-hidden">passes</span></td><td class="pass">0.783 <span aria-hidden="true">✓</span><span class="visually-hidden">passes</span></td><td class="pass">0.833 <span aria-hidden="true">✓</span><span class="visually-hidden">passes</span></td></tr>
+                <tr><th scope="row">Claude Sonnet</th><td>Automatic or merged</td><td class="pass">0.775 <span aria-hidden="true">✓</span><span class="visually-hidden">passes</span></td><td>0.675</td><td class="pass">0.833 <span aria-hidden="true">✓</span><span class="visually-hidden">passes</span></td></tr>
+                <tr><th scope="row">GPT-4o-mini</th><td>Sequential</td><td class="pass">0.883 <span aria-hidden="true">✓</span><span class="visually-hidden">passes</span></td><td class="pass">0.808 <span aria-hidden="true">✓</span><span class="visually-hidden">passes</span></td><td class="pass">0.833 <span aria-hidden="true">✓</span><span class="visually-hidden">passes</span></td></tr>
+                <tr><th scope="row">GPT-4o-mini</th><td>Automatic</td><td>0.725</td><td>0.683</td><td class="pass">0.825 <span aria-hidden="true">✓</span><span class="visually-hidden">passes</span></td></tr>
+                <tr><th scope="row">Gemini Flash</th><td>Automatic</td><td>0.608</td><td>0.733</td><td class="pass">0.842 <span aria-hidden="true">✓</span><span class="visually-hidden">passes</span></td></tr>
+                <tr><th scope="row">Claude Haiku</th><td>Any</td><td>0.717</td><td>0.608</td><td>0.742</td></tr>
+                <tr><th scope="row">GPT-4o</th><td>Merged</td><td>0.583</td><td>0.700</td><td>0.742</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small muted note">Claude was judged by Claude Opus 4.6 and the others by GPT-4o, so scores do not compare across the two. Haiku stopped calling its tools once agents were merged.</p>
+          </div>
+          <div>
+            <h3 class="fig-title">Asking for short answers</h3>
+            <p class="small muted">How far one added instruction, to aim for 300 to 400 words, cut output tokens in sequential mode.</p>
+            <ul class="kept">
+              <li style="--did:85.5%"><span>Claude Sonnet</span><b>85.5% fewer</b><i></i><em>quality 0.831, then 0.842</em></li>
+              <li style="--did:74.3%"><span>Claude Haiku</span><b>74.3% fewer</b><i></i><em>quality 0.856, then 0.851</em></li>
+              <li style="--did:9.8%"><span>Gemini Flash</span><b>9.8% fewer</b><i></i><em>quality 0.900, then 0.740</em></li>
+            </ul>
+            <p class="small muted note">Seven runs each, scored on the research step. Gemini's answers were already short, and cutting them hurt. By default the instruction is now added only for groups that write at length.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="failed-h">
+        <h2 id="failed-h">What did not work</h2>
+        <div class="trio">
+          <div>
+            <h3>Giving the merged call more context</h3>
+            <p>Each agent wrote out its analysis before the merge. That helped the analysis group and hurt the research group. Running the agents one at a time passed on both.</p>
+            <dl>
+              <div><dt>Research</dt><dd>0.742 to 0.675</dd></div>
+              <div><dt>Analysis</dt><dd>0.683 to 0.767</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Merging with no way back</h3>
+            <p>On a code-review pipeline, a merged group scored 0.313. Once it could move to the next mode, it reached 0.724, just under the floor.</p>
+            <dl>
+              <div><dt>Merged only</dt><dd>0.313</dd></div>
+              <div><dt>With the fallback</dt><dd>0.724</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Letting it choose, on the DSPy pipeline</h3>
+            <p>The automatic run scored below DSPy. Sequential mode would have been the better choice for that pipeline.</p>
+            <dl>
+              <div><dt>Automatic</dt><dd>0.680</dd></div>
+              <div><dt>DSPy</dt><dd>0.749</dd></div>
+              <div><dt>Sequential</dt><dd>0.761</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="try-h">
+        <div class="pair">
+          <div>
+            <h2 id="try-h">Try it</h2>
+            <p>Describe the agents and groups once, and the runtime picks how to run each group. It has adapters for Anthropic, OpenAI and Google models.</p>
+            <p>The repository's tests and demo app run without an API key, using scripted replies in place of a model.</p>
+          </div>
+          <div>
+            <pre tabindex="0" role="region" aria-label="Example pipeline in Python"><code>from agentic_capsules import Pipeline
+from agentic_capsules.adapters.anthropic import AnthropicAdapter
+
+pipeline = (
+    Pipeline("brief")
+    .group("research")
+        .agent("researcher", "Find the key facts.")
+        .agent("verifier", "Check the findings.")
+    .group("writing")
+        .agent("writer", "Draft a 200-word summary.")
+)
+result = pipeline.run(
+    "Battery recycling",
+    adapter=AnthropicAdapter(model="claude-sonnet-4-6"),
+)</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="who-h">
+        <h2 id="who-h">Who it helps</h2>
+        <div class="trio">
+          <div><h3>Developers</h3><p>Write the pipeline once and compare modes without rewriting prompts for each model.</p></div>
+          <div><h3>Platform teams</h3><p>Set a quality floor for each pipeline. A merge that falls below it is undone.</p></div>
+          <div><h3>Researchers</h3><p>When a merged call loses quality, splitting the agents up worked better than adding to the prompt.</p></div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="paper-h">
+        <div class="measure">
+          <h2 id="paper-h">The paper</h2>
+          <p style="margin-top:0.75rem"><a href="https://arxiv.org/abs/2605.00410" target="_blank" rel="noopener noreferrer">Agent Capsules: Quality-Gated Granularity Control for Multi-Agent LLM Pipelines<span class="visually-hidden"> (opens in new tab)</span></a></p>
+          <p class="muted" style="margin-top:1rem">arXiv 2605.00410, May 2026, in cs.CL and cs.AI. The code state cited in the paper is tagged <code>v1.0-arxiv</code>. <a href="/projects/code-capsules/">Code-Capsules</a> carries the work over to single coding sessions.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-foot" data-nosnippet>
+    <p>Get in touch: <a href="mailto:research@anindaray.com">research@anindaray.com</a></p>
+  </footer>
 </body>
 </html>

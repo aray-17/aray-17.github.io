@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application integration system and method · Aninda Ray</title>
+  <meta name="description" content="US Patent 12,688,297: Application integration system and method.">
+  <meta name="robots" content="index, follow, noarchive">
+  <link rel="canonical" href="https://anindaray.com/patent/12688297/">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --bg: #fdfcfa;
+      --text: #1c1c1a;
+      --text-muted: #6b6a64;
+      --text-faint: #5d5b54;
+      --rule: rgba(28, 28, 26, 0.10);
+      --accent: #1f4ec5;
+      --focus: #d35400;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --serif: "Iowan Old Style", "Charter", Georgia, Cambria, serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14140f;
+        --text: #ebe9e2;
+        --text-muted: #908d83;
+        --text-faint: #c0bdb1;
+        --rule: rgba(235, 233, 226, 0.12);
+        --accent: #7da9ff;
+        --focus: #ffb44f;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 1px; }
+    .page-frame { max-width: 56ch; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    .doc-header h1 { font-family: var(--serif); font-size: 22px; font-weight: 400; line-height: 1.3; letter-spacing: -0.005em; margin: 0 0 1rem; }
+    .doc-meta { font: 400 11px/1.5 var(--mono); color: var(--text-faint); margin: 0 0 2rem; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .doc-meta div { display: inline; }
+    .doc-meta dt { display: inline; margin-right: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .doc-meta dd { display: inline; margin: 0; color: var(--text-muted); }
+    .doc-body p { font-size: 14px; line-height: 1.65; margin: 0 0 1rem; }
+    .doc-tldr { font-family: var(--serif); font-size: 17px !important; line-height: 1.45 !important; color: var(--text); padding: 0.75rem 1rem; border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 4%, transparent); border-radius: 0 4px 4px 0; margin-bottom: 1.5rem !important; }
+    .doc-figure { margin: 1.25rem 0 1.5rem; }
+    .doc-figure img { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; border-radius: 4px; }
+    @media (prefers-color-scheme: dark) {
+      .doc-figure img { filter: invert(0.92) hue-rotate(180deg); }
+    }
+    .doc-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+    .open-canonical { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 4px; font-size: 13px; font-weight: 500; transition: filter 120ms ease; }
+    .open-canonical:hover { filter: brightness(1.08); }
+    .open-canonical:hover .arrow { transform: translate(2px, -2px); }
+    .open-canonical .arrow { display: inline-block; transition: transform 160ms ease; }
+    @media (prefers-color-scheme: dark) { .open-canonical { color: var(--bg); } }
+    @media (prefers-reduced-motion: reduce) { .open-canonical, .open-canonical .arrow { transition: none; } }
+
+    /* === Increased contrast (user-requested) === */
+    @media (prefers-contrast: more) {
+      :root {
+        --text-faint: #4a4942;
+        --text-muted: #2d2c28;
+        --rule: rgba(28, 28, 26, 0.32);
+      }
+    }
+    @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+      :root {
+        --text-faint: #d4d0c5;
+        --text-muted: #ebe7dc;
+        --rule: rgba(235, 233, 226, 0.32);
+      }
+    }
+    /* === Forced colors (Windows High Contrast Mode) === */
+    @media (forced-colors: active) {
+      body { background: Canvas; color: CanvasText; }
+      .doc-meta, .doc-meta dt, .doc-meta dd { color: CanvasText; forced-color-adjust: none; }
+      a { color: LinkText; }
+      .doc-tldr { background: Canvas; color: CanvasText; border-left-color: Highlight; }
+      .open-canonical { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+      .doc-figure img { forced-color-adjust: none; }
+    }
+
+    .doc-covers { margin: 1.5rem 0; }
+    .doc-covers h2 { font: 400 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); margin: 0 0 0.5rem; }
+    .doc-covers p { font-size: 14px; line-height: 1.65; margin: 0; }
+
+    /* === Larger viewports === */
+    @media (min-width: 1280px) {
+      .page-frame { max-width: 64ch; }
+      .doc-figure img { max-width: 760px; }
+    }
+    @media (min-width: 1600px) {
+      .page-frame { max-width: 68ch; }
+      .doc-figure img { max-width: 920px; }
+    }
+    .skip-link { position: absolute; top: -40px; left: 1rem; background: var(--bg); color: var(--text); padding: 0.5rem 1rem; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; z-index: 10; }
+    .skip-link:focus { top: 0.75rem; }
+
+    /* === Site menu === */
+    html { scroll-padding-top: 5rem; }
+    .site-nav { --frame: 1080px; position: sticky; top: -10px; z-index: 5; margin-bottom: -13px; padding: 1.5rem max(1.5rem, calc((100% - var(--frame)) / 2 + 1.5rem)) 12px; border-bottom: 1px solid var(--rule); background: var(--bg); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.5rem; }
+    /* The line under the menu appears once the page moves beneath it. */
+    @supports (animation-timeline: scroll()) { .site-nav { animation: nav-line linear both; animation-timeline: scroll(); animation-range: 0 40px; } }
+    @keyframes nav-line { from { border-color: transparent; } }
+    .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; }
+    .site-nav a { display: inline-block; padding: 4px 0; font-size: 14px; color: var(--text-muted); text-decoration: none; }
+    .site-nav .site-name { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); }
+    .site-nav a:hover { color: var(--accent); }
+    .site-nav li a[aria-current] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    @media (max-width: 720px) { .site-nav { top: -4px; padding: 1rem 1rem 12px; } }
+    @media (max-width: 430px) { .site-nav { top: -46px; padding-bottom: 8px; margin-bottom: -9px; } .site-nav ul { flex-basis: 100%; } }
+    .site-nav .back { margin-right: auto; padding-left: 1rem; border-left: 1px solid var(--text-muted); }
+    /* Phones: the name and the back link share the first row, and both rows stay pinned. */
+    @media (max-width: 560px) {
+      .site-nav.has-back { top: -16px; padding: 1rem 1rem 8px; margin-bottom: -9px; }
+      .site-nav.has-back .site-name { line-height: 1.2; }
+      .site-nav.has-back .back { margin: 0 0 0 auto; padding-left: 0; border: 0; }
+      .site-nav.has-back ul { flex-basis: 100%; }
+    }
+    @media (max-height: 480px) { .site-nav { position: static; } html { scroll-padding-top: 0; } }
+    @media (min-width: 1280px) { .site-nav { --frame: 1180px; } }
+    @media (min-width: 1600px) { .site-nav { --frame: 1280px; } }
+    @media (forced-colors: active) { .site-nav a { color: LinkText; } }
+
+    /* === Footer === */
+    .site-foot { --frame: 1080px; padding: 1.25rem max(1.5rem, calc((100% - var(--frame)) / 2 + 1.5rem)) 2rem; border-top: 1px solid var(--rule); font-size: 14px; color: var(--text-muted); }
+    .site-foot p { margin: 0; }
+    .site-foot a { display: inline-block; padding: 4px 0; }
+    @media (max-width: 720px) { .site-foot { padding: 1rem 1rem 1.5rem; } }
+    @media (min-width: 1280px) { .site-foot { --frame: 1180px; } }
+    @media (min-width: 1600px) { .site-foot { --frame: 1280px; } }
+    @media (forced-colors: active) { .site-foot a { color: LinkText; } }
+    @media print {
+      body { background: #fff; color: #000; }
+      .site-nav, .skip-link, .doc-actions { display: none; }
+      .doc-tldr { background: none; border-left: 2px solid #888; color: #000; padding-left: 0.5rem; }
+      .doc-figure img { filter: none !important; max-width: 100%; }
+      .doc-covers h2, .doc-meta dt, .doc-meta dd { color: #333; }
+      a { color: #000; text-decoration: underline; }
+      a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav has-back" aria-label="Site" data-nosnippet>
+    <a class="site-name" href="/">Aninda Ray</a>
+    <a class="back" href="/#patents"><span aria-hidden="true">←</span> All patents</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#patents" aria-current="true">Patents</a></li>
+    </ul>
+  </nav>
+  <div class="page-frame">
+    <main id="main">
+      <article class="doc">
+        <header class="doc-header">
+          <h1>Application integration system and method</h1>
+          <dl class="doc-meta">
+            <div><dt>Patent</dt><dd>US 12,688,297</dd></div>
+            <div><dt>Granted</dt><dd>Jul 2026</dd></div>
+            
+            <div><dt>Inventors (4)</dt><dd>Siddharth Gulati, John Giang Nguyen, Graham Lee Mcmynn, Aninda Ray</dd></div>
+            <div><dt>Assignee</dt><dd>Microsoft Technology Licensing LLC</dd></div>
+          </dl>
+        </header>
+        <div class="doc-body">
+          <p class="doc-tldr">Fetches an embedded web app's address and all of its valid domains in a single call while the host application starts, so opening the app later does not wait on a lookup.</p>
+          <p>A host application opens web apps inside iFrames, and first checks that each iFrame's address belongs to a valid domain. Fetching those domains when someone opens an app holds up the app while the call completes. Fetching them in a separate call at startup makes startup longer.</p>
+          <p>The patent changes a call the host already makes at startup to get the web address, so the same call returns the valid domains too. Behind it, the service asks a content management service for the tenant's sites and builds one list, with the root site's address first and the valid domains after it. The list goes back to the host during startup.</p>
+          <p>The list then has two uses. It fills in the placeholders that the app's manifest holds in place of real addresses. It is also what an iFrame's address is checked against, and the iFrame is built only when the address matches. The service can cache the list as well.</p>
+          <figure class="doc-figure">
+            <img loading="lazy" decoding="async" width="2705" height="1925" src="/patent/12688297/figures/fig-2.png" alt="Figure 2 from US 12,688,297: Application integration system and method">
+          </figure>
+        </div>
+        <section class="doc-covers" aria-labelledby="covers">
+          <h2 id="covers">What the first claim covers</h2>
+          <p>A service receives the call the host application makes at startup and asks a content management service for the tenant's sites. It returns one list while the host is still starting, with the root site's address first and the valid domains after it.</p>
+        </section>
+        <div class="doc-actions">
+          <a class="open-canonical" href="https://patents.google.com/patent/US12688297" target="_blank" rel="noopener noreferrer">Open on Google Patents <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-foot" data-nosnippet>
+    <p>Get in touch: <a href="mailto:research@anindaray.com">research@anindaray.com</a></p>
+  </footer>
+</body>
+</html>

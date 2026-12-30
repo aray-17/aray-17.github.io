@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aninda Ray</title>
-  <meta name="description" content="Aninda Ray, engineer. Public research and patents.">
+  <meta name="description" content="Aninda Ray, engineer. Projects, public research and patents.">
   <meta name="robots" content="index, follow, noarchive">
   <link rel="canonical" href="https://anindaray.com/">
   <meta property="og:type" content="website">
@@ -120,17 +120,10 @@
     /* === Sidebar === */
     .sidebar {
       position: sticky;
-      top: var(--space-5);
+      top: 84px; /* clears the fixed menu, and moves with it */
       display: flex;
       flex-direction: column;
       gap: var(--space-4);
-    }
-    .nameplate {
-      font-size: 22px;
-      font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin: 0;
     }
     .section-label {
       font-size: 11px;
@@ -210,16 +203,8 @@
       line-height: 1.35;
       margin-bottom: 4px;
     }
-    .entry-title a {
-      color: var(--text);
-      text-decoration: none;
-    }
-    .entry-title a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 2px;
-    }
+    .entry-title a { color: var(--text); text-decoration-color: var(--text-muted); text-underline-offset: 3px; }
+    .entry-title a:hover { color: var(--accent); text-decoration-color: var(--accent); }
     .entry-desc {
       font-size: 13px;
       line-height: 1.5;
@@ -234,23 +219,69 @@
     .entry-meta .sep {
       margin: 0 6px;
       color: var(--text-faint);
-      opacity: 0.6;
     }
     .entry-meta em {
       font-style: italic;
       color: var(--text-muted);
       font-weight: 400;
     }
-    .entry-meta .preview-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 120ms ease;
-    }
-    .entry-meta .preview-link:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-    .entry-meta .preview-link .arrow { display: inline-block; transition: transform 160ms ease; }
-    .entry-meta .preview-link:hover .arrow { transform: translate(1px, -1px); }
-    @media (prefers-reduced-motion: reduce) {
-      .entry-meta .preview-link, .entry-meta .preview-link .arrow { transition: none; }
+    .entry-meta a { color: var(--text-muted); }
+    .entry-meta a:hover { color: var(--accent); }
+
+    /* === Project and research cards === */
+    .card { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: var(--space-4) var(--space-5); padding: var(--space-4); border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+    .card + .card { margin-top: var(--space-3); }
+    .card h3 { font: 400 22px/1.2 var(--serif); letter-spacing: -0.005em; margin-bottom: 6px; }
+    .card h3 a { color: var(--text); text-decoration: none; }
+    .card h3 a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
+    .card-text p { font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+    .card-text .card-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin-top: var(--space-2); }
+    .card-links a { display: inline-block; padding: 3px 0; }
+    .card-fig { align-self: center; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+    .card-fig ul { margin: 8px 0; }
+    .card-fig li { display: flex; flex-wrap: wrap; justify-content: space-between; color: var(--text); }
+    .card-fig li + li { margin-top: 8px; }
+    .card-fig li b { font-weight: 600; }
+    .card-fig li::after { content: ""; flex: 0 0 100%; height: 8px; margin-top: 3px; border-radius: 0 4px 4px 0; background: linear-gradient(var(--bar), var(--bar)) 0 0 / var(--w) 100% no-repeat, var(--rule); --bar: #807e75; }
+    .card-fig li.ours::after { --bar: var(--accent); }
+    .card-text .entry-meta { font: 400 11px/1.4 var(--mono); color: var(--text-faint); margin-top: var(--space-2); }
+    .projects .all { margin-top: var(--space-2); font-size: 14px; }
+    .projects .all a { display: inline-block; padding: 3px 0; }
+    /* The card folds on its own width, not the screen's: the sidebar makes this column narrowest on tablets. */
+    .projects, .research { container-type: inline-size; }
+    @container (max-width: 580px) { .card { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 720px) { .card { padding: var(--space-3); } }
+    @media (forced-colors: active) { .card-fig li::after { forced-color-adjust: none; --bar: CanvasText; background-color: Canvas; border: 1px solid CanvasText; } }
+    /* === Site menu === */
+    html { scroll-padding-top: 5rem; }
+    .site-nav { --frame: 1080px; position: sticky; top: -10px; z-index: 5; margin-bottom: -13px; padding: 1.5rem max(1.5rem, calc((100% - var(--frame)) / 2 + 1.5rem)) 12px; border-bottom: 1px solid var(--rule); background: var(--bg); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.5rem; }
+    /* The line under the menu appears once the page moves beneath it. */
+    @supports (animation-timeline: scroll()) { .site-nav { animation: nav-line linear both; animation-timeline: scroll(); animation-range: 0 40px; } }
+    @keyframes nav-line { from { border-color: transparent; } }
+    .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; }
+    .site-nav a { display: inline-block; padding: 4px 0; font-size: 14px; color: var(--text-muted); text-decoration: none; }
+    .site-nav .site-name { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); }
+    .site-nav a:hover { color: var(--accent); }
+    .site-nav li a[aria-current] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    @media (max-width: 720px) { .site-nav { top: -4px; padding: 1rem 1rem 12px; } }
+    @media (max-width: 430px) { .site-nav { top: -46px; padding-bottom: 8px; margin-bottom: -9px; } .site-nav ul { flex-basis: 100%; } }
+    @media (max-height: 480px) { .site-nav { position: static; } .sidebar { top: var(--space-5); } html { scroll-padding-top: 0; } }
+    @media (min-width: 1280px) { .site-nav { --frame: 1180px; } }
+    @media (min-width: 1600px) { .site-nav { --frame: 1280px; } }
+    @media (forced-colors: active) { .site-nav a { color: LinkText; } }
+
+    /* === Footer === */
+    .site-foot { --frame: 1080px; padding: 1.25rem max(1.5rem, calc((100% - var(--frame)) / 2 + 1.5rem)) 2rem; border-top: 1px solid var(--rule); font-size: 14px; color: var(--text-muted); }
+    .site-foot p { margin: 0; }
+    .site-foot a { display: inline-block; padding: 4px 0; }
+    @media (max-width: 720px) { .site-foot { padding: 1rem 1rem 1.5rem; } }
+    @media (min-width: 1280px) { .site-foot { --frame: 1180px; } }
+    @media (min-width: 1600px) { .site-foot { --frame: 1280px; } }
+    @media (forced-colors: active) { .site-foot a { color: LinkText; } }
+
+    /* === Tablets: a slimmer sidebar, so the text keeps a readable width === */
+    @media (min-width: 721px) and (max-width: 960px) {
+      .page { grid-template-columns: 190px minmax(0, 1fr); column-gap: var(--space-5); }
     }
 
     /* === Mobile === */
@@ -275,212 +306,6 @@
       }
     }
 
-    /* === Modal === */
-    #doc-modal {
-      margin: 0;
-      margin-left: auto;
-      width: min(960px, 75vw);
-      max-width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      max-height: 100dvh;
-      border: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      overflow: hidden;
-      position: fixed;
-      top: 0;
-      right: 0;
-      left: auto;
-      box-shadow: -1px 0 0 var(--rule);
-    }
-    #doc-modal::backdrop {
-      background: rgba(0, 0, 0, 0.24);
-      backdrop-filter: blur(0.5px);
-      -webkit-backdrop-filter: blur(0.5px);
-    }
-    @media (prefers-color-scheme: dark) {
-      #doc-modal::backdrop { background: rgba(0, 0, 0, 0.5); }
-    }
-    #doc-modal[open] { animation: modal-slide-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-    @keyframes modal-slide-in {
-      from { transform: translateX(100%); }
-      to { transform: translateX(0); }
-    }
-    .modal-progress {
-      position: absolute;
-      top: 0; left: 0;
-      height: 2px;
-      width: 100%;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left center;
-      z-index: 2;
-      transition: transform 80ms linear;
-    }
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: none;
-      border: 0;
-      width: 32px;
-      height: 32px;
-      font-size: 22px;
-      line-height: 1;
-      color: var(--text-muted);
-      cursor: pointer;
-      border-radius: 4px;
-      z-index: 3;
-      font-family: inherit;
-    }
-    .modal-close:hover { color: var(--text); background: var(--rule); }
-    .modal-scroll {
-      height: 100%;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: var(--space-6) var(--space-5);
-      scroll-behavior: smooth;
-    }
-    .modal-content { max-width: 56ch; margin: 0 auto; }
-    .modal-loading {
-      color: var(--text-faint);
-      font: 400 12px/1.4 var(--mono);
-      text-align: center;
-      margin-top: var(--space-5);
-    }
-    .doc-header h1 {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 400;
-      line-height: 1.3;
-      letter-spacing: -0.005em;
-      margin: 0 0 var(--space-3);
-    }
-    .doc-meta {
-      font: 400 11px/1.5 var(--mono);
-      color: var(--text-faint);
-      margin: 0 0 var(--space-5);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 18px;
-    }
-    .doc-meta div { display: inline; }
-    .doc-meta dt {
-      display: inline;
-      margin-right: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .doc-meta dd { display: inline; margin: 0; color: var(--text-muted); }
-    .doc-body p {
-      font-size: 14px;
-      line-height: 1.65;
-      margin: 0 0 var(--space-3);
-    }
-    .doc-figure { margin: var(--space-3) 0 var(--space-4); }
-    .doc-figure img {
-      display: block;
-      width: 100%;
-      max-width: 600px;
-      height: auto;
-      margin: 0 auto;
-      border-radius: 4px;
-    }
-    @media (prefers-color-scheme: dark) {
-      .doc-figure img { filter: invert(0.92) hue-rotate(180deg); }
-    }
-    .doc-tldr {
-      font-family: var(--serif);
-      font-size: 17px !important;
-      line-height: 1.45 !important;
-      color: var(--text);
-      padding: var(--space-2) var(--space-3);
-      border-left: 2px solid var(--accent);
-      background: color-mix(in srgb, var(--accent) 4%, transparent);
-      border-radius: 0 4px 4px 0;
-      margin-bottom: var(--space-4) !important;
-    }
-    .doc-tldr em { font-style: italic; }
-    .doc-stats {
-      list-style: none;
-      padding: 0;
-      margin: var(--space-3) 0 var(--space-4);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-    }
-    .doc-stats li {
-      padding: 12px 14px;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .stat-num {
-      font-family: var(--serif);
-      font-size: 24px;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -0.01em;
-      color: var(--accent);
-    }
-    .stat-label {
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: var(--text-muted);
-    }
-    .nowrap { white-space: nowrap; }
-    .doc-related {
-      font-size: 12.5px !important;
-      color: var(--text-muted);
-      padding-top: var(--space-2);
-      margin-top: var(--space-2) !important;
-      border-top: 1px dashed var(--rule);
-    }
-    .doc-related a { color: var(--text-muted); text-decoration-color: var(--rule); }
-    .doc-related a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-    .doc-actions {
-      margin-top: var(--space-5);
-      padding-top: var(--space-4);
-      border-top: 1px solid var(--rule);
-      display: flex;
-      gap: var(--space-2);
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .open-canonical {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 500;
-      transition: filter 120ms ease;
-    }
-    .open-canonical:hover { filter: brightness(1.08); }
-    .open-canonical:hover .arrow { transform: translate(2px, -2px); }
-    .open-canonical .arrow { display: inline-block; transition: transform 160ms ease; }
-    @media (prefers-color-scheme: dark) { .open-canonical { color: var(--bg); } }
-    @media (max-width: 720px) {
-      #doc-modal {
-        width: 100vw;
-        margin: 0;
-      }
-      #doc-modal[open] { animation: modal-slide-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-      @keyframes modal-slide-up {
-        from { transform: translateY(100%); }
-        to { transform: translateY(0); }
-      }
-      .modal-scroll { padding: var(--space-4) var(--space-3); }
-    }
-
     /* === Increased contrast (user-requested) === */
     @media (prefers-contrast: more) {
       :root {
@@ -499,78 +324,18 @@
     /* === Forced colors (Windows High Contrast Mode) === */
     @media (forced-colors: active) {
       body { background: Canvas; color: CanvasText; }
-      .entry-meta, .doc-meta, .doc-meta dt, .doc-meta dd { color: CanvasText; forced-color-adjust: none; }
-      a, .preview-link, .open-link { color: LinkText; }
-      .doc-tldr { background: Canvas; color: CanvasText; border-left-color: Highlight; }
-      .doc-stats li { border-color: CanvasText; }
-      .stat-num { color: Highlight; }
-      .open-canonical { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
-      #doc-modal { border-left: 1px solid CanvasText; background: Canvas; }
-      .modal-progress { background: Highlight; }
-      .doc-figure img { forced-color-adjust: none; }
-    }
-
-    .doc-value { margin: 1.25rem 0 1.5rem; }
-    .doc-value-label {
-      font: 400 11px/1.4 var(--mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-faint);
-      margin: 0 0 0.5rem;
-    }
-    .doc-value ul {
-      list-style: none;
-      padding: 0 0 0 1rem;
-      margin: 0;
-      border-left: 2px solid var(--rule);
-    }
-    .doc-value li {
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      margin: 0 0 0.5rem;
-    }
-    .doc-value li:last-child { margin-bottom: 0; }
-    .doc-value li strong {
-      color: var(--text);
-      font-weight: 500;
+      .entry-meta { color: CanvasText; forced-color-adjust: none; }
+      a { color: LinkText; }
     }
 
     /* === Larger viewports === */
     @media (min-width: 1280px) {
       .page { max-width: 1180px; }
-      #doc-modal { width: min(1080px, 65vw); }
-      .page-frame { max-width: 64ch; }
-      .modal-content { max-width: 64ch; }
-      .doc-figure img { max-width: 760px; }
-      .modal-scroll { padding: var(--space-6) var(--space-6); }
-          }
+    }
     @media (min-width: 1600px) {
       .page { max-width: 1280px; }
-      #doc-modal { width: min(1200px, 60vw); }
       .hero h1 { font-size: 30px; }
-      .page-frame { max-width: 68ch; }
-      .modal-content { max-width: 72ch; }
-      .doc-figure img { max-width: 920px; }
-          }
-    .open-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      background: none;
-      color: var(--text);
-      text-decoration: none;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 500;
-      transition: border-color 120ms ease, color 120ms ease;
     }
-    .open-secondary:hover { color: var(--accent); border-color: var(--accent); }
-    .open-secondary:hover .arrow { transform: translate(2px, -2px); }
-    .open-secondary .arrow { display: inline-block; transition: transform 160ms ease; }
-    @media (prefers-reduced-motion: reduce) { .open-secondary, .open-secondary .arrow { transition: none; } }
   </style>
   <script type="application/ld+json">
 {
@@ -578,7 +343,7 @@
   "@type": "Person",
   "name": "Aninda Ray",
   "url": "https://anindaray.com/",
-  "jobTitle": "Group Engineering Manager",
+  "jobTitle": "Principal Group Engineering Manager",
   "worksFor": { "@type": "Organization", "name": "Microsoft" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology" },
   "sameAs": [ "https://orcid.org/0009-0007-3029-8265" ],
@@ -588,15 +353,22 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Site" data-nosnippet>
+    <a class="site-name" href="/">Aninda Ray</a>
+    <ul>
+      <li><a href="/" aria-current="page">Home</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#patents">Patents</a></li>
+    </ul>
+  </nav>
 
   <div class="page">
     <div class="sidebar">
-      <p class="nameplate" data-nosnippet>Aninda Ray</p>
-
       <section class="background" aria-label="Background">
         <p class="section-label">Background</p>
         <ul>
-          <li>Group Engineering Manager, Microsoft</li>
+          <li>Principal Group Engineering Manager, Microsoft</li>
           <li>M.S. Computer Science, Georgia Institute of Technology</li>
         </ul>
       </section>
@@ -622,22 +394,61 @@
         <p>Lately, the work has centered on AI as a way to find, ask, reason, and act over the information an organization trusts, and as a foundation people can build their own tools and agents on. Shaping the technology to meet the AI needs of large enterprises.</p>
       </section>
 
+      <section class="entries projects" id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <ul>
+          <li class="card">
+            <div class="card-text">
+              <h3><a href="/projects/ort-web-custom/">Performance Optimizations for ONNX Runtime Web</a></h3>
+              <p>Runs small language models in the browser, and writes answers 7 to 15 times faster than the library it is built on. The model runs on the user's device, so nothing they type leaves it.</p>
+              <p class="card-links"><a href="/projects/ort-web-custom/">See how it works<span class="visually-hidden">: Performance Optimizations for ONNX Runtime Web</span></a> <a href="https://github.com/aray-17/ort-web-custom" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
+            </div>
+            <div class="card-fig">
+              <p id="ow-bars">Tokens per second, Qwen2.5 1.5B</p>
+              <ul aria-labelledby="ow-bars">
+                <li class="ours" style="--w:78%"><span>This project</span><b>15.6</b></li>
+                <li style="--w:6%"><span>Stock onnxruntime-web</span><b>1.2</b></li>
+              </ul>
+              <p>Nine models gained 6.8 to 15.3 times</p>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card-text">
+              <h3><a href="/projects/code-capsules/">Code-Capsules</a></h3>
+              <p>Five tested settings for AI coding agents, and when to move to a stronger model. On SWE-bench Lite (300 bugs), the Balanced setting fixed 20 more than Agentless, a published bug-fixing system, at 13.8% lower cost per fix.</p>
+              <p class="card-links"><a href="/projects/code-capsules/">See how it works<span class="visually-hidden">: Code-Capsules</span></a> <a href="https://github.com/aray-17/code-capsules" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
+            </div>
+            <div class="card-fig">
+              <p id="cc-bars">SWE-bench Lite bugs fixed, of 300</p>
+              <ul aria-labelledby="cc-bars">
+                <li class="ours" style="--w:57.3%"><span>Code-Capsules</span><b>172</b></li>
+                <li style="--w:50.7%"><span>Agentless</span><b>152</b></li>
+              </ul>
+              <p>$0.78 per fix, against $0.90</p>
+            </div>
+          </li>
+        </ul>
+        <p class="all"><a href="/projects/">All projects <span aria-hidden="true">→</span></a></p>
+      </section>
+
       <section class="entries research" id="research" aria-labelledby="research-heading">
         <h2 id="research-heading">Research</h2>
         <ul>
-          <li class="entry">
-            <h3 class="entry-title">
-              <a href="https://github.com/aray-17/code-capsules/blob/v1.0-arxiv/paper/paper.pdf" target="_blank" rel="noopener noreferrer">The Economics of Coding Agents: Calibrating the cost-quality frontier</a>
-            </h3>
-            <p class="entry-desc">A configuration framework for coding agents that lowers cost without giving up quality: a calibrated per-workload menu of operating points, plus a governor that decides when to ship, escalate to a stronger model tier, or hand back.</p>
-            <p class="entry-meta">Working paper<span class="sep">·</span><a class="preview-link" href="/research/code-capsules">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
-          </li>
-          <li class="entry">
-            <h3 class="entry-title">
-              <a href="https://arxiv.org/abs/2605.00410" target="_blank" rel="noopener noreferrer">Agent Capsules: Quality-gated granularity control for multi-agent LLM pipelines</a>
-            </h3>
-            <p class="entry-desc">An execution runtime for multi-agent LLM systems that decides when to merge agent calls for efficiency, gates each merge on output quality, and falls back to per-agent dispatch when quality drops.</p>
-            <p class="entry-meta">arXiv 2605.00410<span class="sep">·</span>cs.CL, cs.AI<span class="sep">·</span>May 2026<span class="sep">·</span><a class="preview-link" href="/research/agent-capsules">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+          <li class="card">
+            <div class="card-text">
+              <h3><a href="/research/agent-capsules/">Agent Capsules</a></h3>
+              <p>Runs a team of AI agents in fewer model calls, and checks that the answers stay as good. On a 14-agent pipeline, 14 calls became 6 and each run finished 23% faster, at the same quality.</p>
+              <p class="card-links"><a href="/research/agent-capsules/">See how it works<span class="visually-hidden">: Agent Capsules</span></a> <a href="https://arxiv.org/abs/2605.00410" target="_blank" rel="noopener noreferrer">arXiv<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a> <a href="https://github.com/aray-17/agent-capsules" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="visually-hidden"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
+              <p class="entry-meta">arXiv 2605.00410<span class="sep">·</span>cs.CL, cs.AI<span class="sep">·</span>May 2026</p>
+            </div>
+            <div class="card-fig">
+              <p id="ac-bars">Seconds per run</p>
+              <ul aria-labelledby="ac-bars">
+                <li class="ours" style="--w:77.2%"><span>6 calls</span><b>29.9</b></li>
+                <li style="--w:100%"><span>14 calls</span><b>38.7</b></li>
+              </ul>
+              <p>Quality 0.815 against 0.827, too close to tell apart</p>
+            </div>
           </li>
         </ul>
       </section>
@@ -646,59 +457,67 @@
         <h2 id="patents-heading">Patents</h2>
         <ul>
           <li class="entry">
-            <h3 class="entry-title"><a href="https://patents.google.com/patent/US12278881" target="_blank" rel="noopener noreferrer">Domain agnostic offline runtime for single page applications</a></h3>
-            <p class="entry-desc">Lets multiple single-page web apps keep working offline, even across different domains, without each app needing to ship its own offline plumbing.</p>
-            <p class="entry-meta">Patent 12,278,881<span class="sep">·</span>Apr 2025<span class="sep">·</span><em>Ray et al.</em> (+7)<span class="sep">·</span><a class="preview-link" href="/patent/12278881">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+            <h3 class="entry-title"><a href="/patent/12688297/">Application integration system and method</a></h3>
+            <p class="entry-desc">Fetches an embedded web app's address and all of its valid domains in a single call while the host application starts, so opening the app later does not wait on a lookup.</p>
+            <p class="entry-meta">Patent 12,688,297<span class="sep">·</span>Jul 2026<span class="sep">·</span>4 inventors<span class="sep">·</span><a href="https://patents.google.com/patent/US12688297" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 12,688,297 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
           </li>
           <li class="entry">
-            <h3 class="entry-title"><a href="https://patents.google.com/patent/US11936747" target="_blank" rel="noopener noreferrer">Cloud-based composable data layer</a></h3>
-            <p class="entry-desc">A single composite request lets a client app pull data from multiple backend services at once, with each service streaming its response on the same connection.</p>
-            <p class="entry-meta">Patents 11,936,747 (Mar 2024), 11,418,621 (Aug 2022)<span class="sep">·</span><em>Ray et al.</em> (+4)<span class="sep">·</span><a class="preview-link" href="/patent/11936747">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+            <h3 class="entry-title"><a href="/patent/12278881/">Domain agnostic offline runtime for single page applications</a></h3>
+            <p class="entry-desc">Lets several single-page web apps keep working offline, even across different domains, without each app building its own offline support.</p>
+            <p class="entry-meta">Patent 12,278,881<span class="sep">·</span>Apr 2025<span class="sep">·</span><em>Ray et al.</em> (+7)<span class="sep">·</span><a href="https://patents.google.com/patent/US12278881" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 12,278,881 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
           </li>
           <li class="entry">
-            <h3 class="entry-title"><a href="https://patents.google.com/patent/US11636035" target="_blank" rel="noopener noreferrer">Persisted data cache service</a></h3>
-            <p class="entry-desc">Lets multiple single-page web apps on the same device share one client-side cache, instead of each shipping its own.</p>
-            <p class="entry-meta">Patents 11,636,035 (Apr 2023), EP 4,189,557 (Mar 2026)<span class="sep">·</span><em>Ray et al.</em> (+6)<span class="sep">·</span><a class="preview-link" href="/patent/11636035">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+            <h3 class="entry-title"><a href="/patent/11936747/">Cloud-based composable data layer</a></h3>
+            <p class="entry-desc">One request lets a client app pull data from several backend services, and each service streams its response back on the same connection.</p>
+            <p class="entry-meta">Patents 11,936,747 (Mar 2024), 11,418,621 (Aug 2022)<span class="sep">·</span><em>Ray et al.</em> (+4)<span class="sep">·</span><a href="https://patents.google.com/patent/US11936747" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 11,936,747 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
           </li>
           <li class="entry">
-            <h3 class="entry-title"><a href="https://patents.google.com/patent/US11553030" target="_blank" rel="noopener noreferrer">Service worker configured to serve multiple single page applications</a></h3>
-            <p class="entry-desc">A single service worker handles offline, caching, and routing for multiple single-page apps on the same website, instead of each app registering its own.</p>
-            <p class="entry-meta">Patents 11,553,030 (Jan 2023), EP 4,158,877 (Sep 2024)<span class="sep">·</span><em>Ray et al.</em> (+5)<span class="sep">·</span><a class="preview-link" href="/patent/11553030">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+            <h3 class="entry-title"><a href="/patent/11636035/">Persisted data cache service</a></h3>
+            <p class="entry-desc">Lets the single-page web apps on a device share one cache, so none of them has to ship its own.</p>
+            <p class="entry-meta">Patents 11,636,035 (Apr 2023), EP 4,189,557 (Mar 2026)<span class="sep">·</span><em>Ray et al.</em> (+6)<span class="sep">·</span><a href="https://patents.google.com/patent/US11636035" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 11,636,035 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
           </li>
           <li class="entry">
-            <h3 class="entry-title"><a href="https://patents.google.com/patent/US11126592" target="_blank" rel="noopener noreferrer">Rapid indexing of document tags</a></h3>
+            <h3 class="entry-title"><a href="/patent/11553030/">Service worker configured to serve multiple single page applications</a></h3>
+            <p class="entry-desc">One service worker handles offline use, caching and routing for several single-page apps on the same website, so each app does not register its own.</p>
+            <p class="entry-meta">Patents 11,553,030 (Jan 2023), EP 4,158,877 (Sep 2024)<span class="sep">·</span><em>Ray et al.</em> (+5)<span class="sep">·</span><a href="https://patents.google.com/patent/US11553030" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 11,553,030 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
+          </li>
+          <li class="entry">
+            <h3 class="entry-title"><a href="/patent/11126592/">Rapid indexing of document tags</a></h3>
             <p class="entry-desc">Indexes document tags using both text and graph storage, so adding or changing a tag is immediately searchable without re-scanning every document.</p>
-            <p class="entry-meta">Patent 11,126,592<span class="sep">·</span>Sep 2021<span class="sep">·</span>8 inventors<span class="sep">·</span><a class="preview-link" href="/patent/11126592">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+            <p class="entry-meta">Patent 11,126,592<span class="sep">·</span>Sep 2021<span class="sep">·</span>8 inventors<span class="sep">·</span><a href="https://patents.google.com/patent/US11126592" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 11,126,592 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
           </li>
           <li class="entry">
-            <h3 class="entry-title"><a href="https://patents.google.com/patent/US10963528" target="_blank" rel="noopener noreferrer">Personalized content suggestions in computer networks</a></h3>
-            <p class="entry-desc">A search engine that builds content suggestions from an interaction graph anchored on the member, including items reachable through indirect graph connections rather than only items tied to the member's own activity.</p>
-            <p class="entry-meta">Patents 10,963,528 (Mar 2021), 10,423,683 (Sep 2019)<span class="sep">·</span>4 inventors<span class="sep">·</span><a class="preview-link" href="/patent/10963528">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+            <h3 class="entry-title"><a href="/patent/10963528/">Personalized content suggestions in computer networks</a></h3>
+            <p class="entry-desc">Suggests content from a graph of people and the items they work with, including items reached through other people, not only the member's own activity.</p>
+            <p class="entry-meta">Patents 10,963,528 (Mar 2021), 10,423,683 (Sep 2019)<span class="sep">·</span>4 inventors<span class="sep">·</span><a href="https://patents.google.com/patent/US10963528" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 10,963,528 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
           </li>
           <li class="entry">
-            <h3 class="entry-title"><a href="https://patents.google.com/patent/US10839037" target="_blank" rel="noopener noreferrer">Connected application experience</a></h3>
-            <p class="entry-desc">A framework for single-page apps to share state, identity, and context, so moving between several apps feels like one continuous experience instead of jumping between disconnected ones.</p>
-            <p class="entry-meta">Patent 10,839,037<span class="sep">·</span>Nov 2020<span class="sep">·</span><em>Ray et al.</em> (+7)<span class="sep">·</span><a class="preview-link" href="/patent/10839037">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+            <h3 class="entry-title"><a href="/patent/10839037/">Connected application experience</a></h3>
+            <p class="entry-desc">A framework that lets single-page apps share state, identity and context, so moving between them feels like staying in one app.</p>
+            <p class="entry-meta">Patent 10,839,037<span class="sep">·</span>Nov 2020<span class="sep">·</span><em>Ray et al.</em> (+7)<span class="sep">·</span><a href="https://patents.google.com/patent/US10839037" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 10,839,037 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
           </li>
           <li class="entry">
-            <h3 class="entry-title"><a href="https://patents.google.com/patent/US10469611" target="_blank" rel="noopener noreferrer">Reduced page load time utilizing cache storage</a></h3>
-            <p class="entry-desc">Serves the last-known version of UI content immediately on page load, fetches the fresh version in the background, and updates the region in place when new data arrives.</p>
-            <p class="entry-meta">Patent 10,469,611<span class="sep">·</span>Nov 2019<span class="sep">·</span>7 inventors<span class="sep">·</span><a class="preview-link" href="/patent/10469611">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+            <h3 class="entry-title"><a href="/patent/10469611/">Reduced page load time utilizing cache storage</a></h3>
+            <p class="entry-desc">Shows the last-known version of a page region immediately, fetches the fresh version in the background, and updates the region when new data arrives.</p>
+            <p class="entry-meta">Patent 10,469,611<span class="sep">·</span>Nov 2019<span class="sep">·</span>7 inventors<span class="sep">·</span><a href="https://patents.google.com/patent/US10469611" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 10,469,611 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
           </li>
           <li class="entry">
-            <h3 class="entry-title"><a href="https://patents.google.com/patent/US9589072" target="_blank" rel="noopener noreferrer">Discovering expertise using document metadata in part to rank authors</a></h3>
-            <p class="entry-desc">Finds the in-house experts on a topic by analyzing the documents they have authored and the metadata on those documents, instead of relying on self-reported skills.</p>
-            <p class="entry-meta">Patent 9,589,072<span class="sep">·</span>Mar 2017<span class="sep">·</span><em>Ray et al.</em> (+3)<span class="sep">·</span><a class="preview-link" href="/patent/9589072">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+            <h3 class="entry-title"><a href="/patent/9589072/">Discovering expertise using document metadata in part to rank authors</a></h3>
+            <p class="entry-desc">Finds the experts on a topic inside an organization from the documents they have written and the metadata on them, not from self-reported skills.</p>
+            <p class="entry-meta">Patent 9,589,072<span class="sep">·</span>Mar 2017<span class="sep">·</span><em>Ray et al.</em> (+3)<span class="sep">·</span><a href="https://patents.google.com/patent/US9589072" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 9,589,072 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
           </li>
           <li class="entry">
-            <h3 class="entry-title"><a href="https://patents.google.com/patent/US8510322" target="_blank" rel="noopener noreferrer">Enriched search features based in part on discovering people-centric search intent</a></h3>
-            <p class="entry-desc">Recognizes when a search query is really about a person, even with misspellings or partial names, and surfaces the right person from the directory instead of returning generic web results.</p>
-            <p class="entry-meta">Patent 8,510,322<span class="sep">·</span>Aug 2013<span class="sep">·</span><em>Ray et al.</em> (+2)<span class="sep">·</span><a class="preview-link" href="/patent/8510322">Preview <span class="arrow" aria-hidden="true">↗</span></a></p>
+            <h3 class="entry-title"><a href="/patent/8510322/">Enriched search features based in part on discovering people-centric search intent</a></h3>
+            <p class="entry-desc">Recognizes when a search query is about a person, even with a misspelled or partial name, and finds that person in the directory.</p>
+            <p class="entry-meta">Patent 8,510,322<span class="sep">·</span>Aug 2013<span class="sep">·</span><em>Ray et al.</em> (+2)<span class="sep">·</span><a href="https://patents.google.com/patent/US8510322" target="_blank" rel="noopener noreferrer">Google Patents<span class="visually-hidden">, US 8,510,322 (opens in new tab)</span> <span aria-hidden="true">↗</span></a></p>
           </li>
         </ul>
       </section>
     </main>
   </div>
 
+  <footer class="site-foot" data-nosnippet>
+    <p>Get in touch: <a href="mailto:research@anindaray.com">research@anindaray.com</a></p>
+  </footer>
 </body>
 </html>
